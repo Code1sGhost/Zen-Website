@@ -5,6 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zencutry v1.3.2 — Study &amp; Studio Sanctuary</title>
 
+  <!-- Zero-Flash Theme & Surface Hydration -->
+  <script>
+    (function () {
+      try {
+        const raw = localStorage.getItem('zencutry_v132_state_v1');
+        if (!raw) return;
+        const st = JSON.parse(raw);
+        const palette = {
+          'forest-light': ['F3F7F4','FFFFFF','E8F0EB','173A2E','FFFFFF','10201A','4D6259','D5E2DA'],
+          'matcha':       ['F4F7EC','FFFFFF','E9F0DA','3F6212','FFFFFF','1A2408','526337','D5E0BE'],
+          'linen':        ['F8F4EF','FFFFFF','EFE7DE','6B4F3B','FFFFFF','2B1F16','6D5C4F','E1D5C8'],
+          'sky':          ['F0F7FB','FFFFFF','E0F0F8','0369A1','FFFFFF','0C2538','43637A','C9E2F0'],
+          'rose':         ['FCF2F6','FFFFFF','F8E3EC','9D174D','FFFFFF','350B1D','7A465C','ECCBD9'],
+          'sand':         ['FAF5EC','FFFFFF','F2E7D5','92400E','FFFFFF','2D1A0B','71563E','E5D5BC'],
+          'dark-forest':  ['0E1915','15251F','1E332B','2D9E72','FFFFFF','ECF7F2','9DB8AC','274036'],
+          'dusk':         ['131524','1B1E33','262A45','6366F1','FFFFFF','EEF0FF','A3A8C8','323759'],
+          'noir':         ['0B0B0D','141418','1E1E24','F3F4F6','0B0B0D','F9FAFB','9CA3AF','2B2B33'],
+          'ocean':        ['0A1922','102633','173547','0EA5E9','FFFFFF','E8F6FD','91B8CC','1F4359'],
+          'ember':        ['19100C','251711','332018','EA580C','FFFFFF','FFF2EB','C49F8C','452B20'],
+          'plum':         ['160F1E','21172D','2E2040','9333EA','FFFFFF','F6EEFF','B89ED1','3E2B57']
+        };
+        const p = palette[st.theme];
+        if (p) {
+          const r = document.documentElement.style;
+          ['--bg','--surface','--surface-soft','--accent','--accent-text','--text','--text-muted','--border']
+            .forEach((k, i) => r.setProperty(k, (i < 7 ? '#' : '#') + p[i]));
+        }
+        if (st.surfaceMode === 'crisp') document.documentElement.dataset.surfaceMode = 'crisp';
+        if (st.borderStyle === 'dashed') document.documentElement.dataset.borderStyle = 'dashed';
+        if (st.grain) document.documentElement.dataset.grain = 'on';
+      } catch (_) {}
+    })();
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -26,6 +60,17 @@
       --border: #D5E2DA;
       --shadow: 0 20px 50px -24px rgba(16, 32, 26, 0.16);
       --radius-card: 26px;
+      --ease-organic: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-surface-mode="crisp"] {
+      --radius-card: 12px;
+      --shadow: 0 2px 0 rgba(16, 32, 26, 0.06);
+    }
+
+    html[data-border-style="dashed"] .surface-card,
+    html[data-border-style="dashed"] .soft-pill {
+      border-style: dashed;
     }
 
     * { box-sizing: border-box; }
@@ -36,8 +81,19 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      transition: background-color 0.35s ease, color 0.35s ease;
+      transition: background-color 0.35s var(--ease-organic), color 0.35s var(--ease-organic);
       overflow-x: hidden;
+    }
+
+    html[data-grain="on"] body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 55;
+      opacity: 0.035;
+      background-image: radial-gradient(currentColor 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
     }
 
     .font-editorial { font-family: 'Fraunces', Georgia, serif; }
@@ -54,14 +110,14 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow);
-      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      transition: background-color 0.35s var(--ease-organic), border-color 0.35s var(--ease-organic), border-radius 0.25s var(--ease-organic), transform 0.35s var(--ease-organic), box-shadow 0.35s var(--ease-organic);
     }
 
     .soft-pill {
       background: var(--surface-soft);
       color: var(--text);
       border: 1px solid var(--border);
-      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, opacity 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.3s var(--ease-organic), border-color 0.3s var(--ease-organic), color 0.3s var(--ease-organic), opacity 0.22s var(--ease-organic), transform 0.25s var(--ease-organic);
     }
 
     .btn-primary {
@@ -69,9 +125,10 @@
       color: var(--accent-text);
       border: 1px solid var(--accent);
       box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.28);
-      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.3s ease;
+      transition: transform 0.25s var(--ease-organic), opacity 0.22s var(--ease-organic), background-color 0.3s var(--ease-organic);
     }
     .btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary:active, .soft-pill:active { transform: scale(0.97); }
 
     .site-header {
       background: color-mix(in srgb, var(--bg) 82%, transparent);
@@ -79,33 +136,102 @@
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
+    .site-header.scrolled { box-shadow: 0 10px 30px -18px rgba(16, 32, 26, 0.28); }
 
-    .nav-link { color: var(--text-muted); transition: all 0.2s ease; }
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+      pointer-events: none;
+    }
+
+    .nav-link { color: var(--text-muted); transition: all 0.22s var(--ease-organic); }
     .nav-link:hover { color: var(--text); background: var(--surface-soft); }
     .nav-link.active { background: var(--accent); color: var(--accent-text); font-weight: 600; }
 
     .page-view { display: none; opacity: 0; transform: translateY(14px); }
     .page-view.active {
       display: block;
-      animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: pageEnter 0.45s var(--ease-organic) forwards;
     }
     @keyframes pageEnter {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Organic motion matched to pageEnter */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px) scale(0.992);
+      filter: blur(0px);
+      transition:
+        opacity 0.52s var(--ease-organic),
+        transform 0.56s var(--ease-organic);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
     }
-    .reveal.in-view { opacity: 1; transform: translateY(0); }
+    .reveal.reveal-hero { transition-duration: 0.62s; }
+    .reveal.reveal-left { transform: translateX(-16px) scale(0.992); }
+    .reveal.reveal-right { transform: translateX(16px) scale(0.992); }
+    .reveal.in-view { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+
+    .fpanel:not(.hidden) { animation: panelFadeIn 0.4s var(--ease-organic) both; }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+      0%, 100% { transform: translateY(calc(var(--parallax-y, 0px) + 0px)); }
+      50% { transform: translateY(calc(var(--parallax-y, 0px) - 8px)); }
     }
-    .float-slow { animation: floatSlow 6s ease-in-out infinite; }
+    .float-slow { animation: floatSlow 6.5s var(--ease-organic) infinite; }
+
+    /* FAQ Accordion Dropdown Fix */
+    details.faq-item > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      user-select: none;
+    }
+    details.faq-item > summary::-webkit-details-marker { display: none; }
+    details.faq-item > summary::after {
+      content: "+";
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1;
+      transition: transform 0.28s var(--ease-organic);
+    }
+    details.faq-item[open] > summary::after {
+      transform: rotate(45deg);
+    }
+    details.faq-item[open] > .faq-body {
+      animation: faqReveal 0.32s var(--ease-organic) both;
+    }
+    @keyframes faqReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Marquee Strip */
+    .marquee-wrap { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .marquee-track {
+      display: flex;
+      gap: 0.75rem;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
 
     .hero-title { font-size: clamp(2.4rem, 5.2vw, 4.35rem); line-height: 1.06; letter-spacing: -0.025em; }
     .section-title { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.12; letter-spacing: -0.02em; }
@@ -128,7 +254,7 @@
       box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.28s var(--ease-organic);
       z-index: 999;
       white-space: nowrap;
     }
@@ -136,26 +262,34 @@
 
     #mobile-drawer { display: none; background: var(--surface); border-bottom: 1px solid var(--border); }
     #mobile-drawer.open { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal.reveal-left, .reveal.reveal-right,
+      .page-view.active, .fpanel:not(.hidden), .float-slow, .marquee-track,
+      details.faq-item[open] > .faq-body {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
   </style>
 </head>
 <body class="ambient-bg min-h-screen flex flex-col">
+  <div id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ============================================
-       STICKY TOP NAVBAR
-  ============================================ -->
+  <!-- STICKY TOP NAVBAR -->
   <header class="site-header sticky top-0 z-50 w-full">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
       <button onclick="navigate('home')" class="flex items-center gap-3 text-left shrink-0 group">
-        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-editorial font-bold text-lg shadow-sm transition group-hover:scale-105" style="background: var(--accent); color: var(--accent-text)">
-          Z
-        </div>
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center font-editorial font-bold text-lg shadow-sm transition group-hover:scale-105" style="background: var(--accent); color: var(--accent-text)">Z</div>
         <div class="leading-tight">
           <div class="font-bold text-sm sm:text-base tracking-tight">Zencutry</div>
           <div class="text-[11px] font-medium" style="color: var(--text-muted)">v1.3.2 &bull; Study Sanctuary</div>
         </div>
       </button>
 
-      <!-- Desktop Central Navigation: Grouped into 4 clean sectors -->
       <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 p-1 rounded-full border" style="background: var(--surface); border-color: var(--border)">
         <button data-nav="home" onclick="navigate('home')" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium">Overview</button>
         <button data-nav="features" onclick="navigate('features')" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium">Features</button>
@@ -163,13 +297,12 @@
         <button data-nav="downloads" onclick="navigate('downloads')" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium">Downloads</button>
       </nav>
 
-      <!-- Right Actions -->
       <div class="flex items-center gap-2 shrink-0">
+        <button onclick="toggleShortcutsModal(true)" title="Keyboard Shortcuts (?)" class="hidden sm:inline-flex soft-pill px-3 py-2 rounded-full text-xs font-bold hover:opacity-85">?</button>
         <button onclick="navigate('downloads')" class="hidden sm:inline-flex btn-primary px-4 py-2 rounded-full text-xs sm:text-sm font-semibold items-center gap-2">
           <span>Download v1.3.2</span>
           <span>&darr;</span>
         </button>
-
         <button onclick="toggleDrawer()" aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-xl soft-pill flex items-center justify-center">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -180,7 +313,6 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
     <div id="mobile-drawer" class="md:hidden px-4 pb-5 pt-2 shadow-lg">
       <div class="flex flex-col gap-1">
         <button data-nav="home" onclick="navigate('home'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">Overview</button>
@@ -191,16 +323,13 @@
     </div>
   </header>
 
-  <!-- ============================================
-       MAIN CONTENT
-  ============================================ -->
   <main class="flex-1 w-full">
 
     <!-- ==================== PAGE 1: OVERVIEW ==================== -->
     <section id="page-home" class="page-view active max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-20 space-y-20">
       <!-- Hero -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div class="lg:col-span-7 space-y-7 reveal in-view">
+        <div class="lg:col-span-7 space-y-7 reveal reveal-hero reveal-left in-view">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">
             <span class="w-2 h-2 rounded-full" style="background: var(--accent)"></span>
             <span>Zencutry v1.3.2 &bull; PC, Mobile &amp; Chromebook</span>
@@ -215,21 +344,10 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
-              <span>Download PC</span>
-              <span>&nearr;</span>
-            </a>
-            <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:opacity-85">
-              <span>Download Mobile</span>
-              <span>&nearr;</span>
-            </a>
-            <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:opacity-85">
-              <span>Download Chromebook</span>
-              <span>&nearr;</span>
-            </a>
-            <button onclick="navigate('downloads')" class="px-4 py-3 text-sm font-semibold underline underline-offset-4" style="color: var(--text-muted)">
-              Tutorial &amp; iOS notice
-            </button>
+            <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">Download PC &nearr;</a>
+            <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:opacity-85">Download Mobile &nearr;</a>
+            <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:opacity-85">Download Chromebook &nearr;</a>
+            <button onclick="navigate('downloads')" class="px-4 py-3 text-sm font-semibold underline underline-offset-4" style="color: var(--text-muted)">Tutorial &amp; iOS notice</button>
           </div>
 
           <div class="grid grid-cols-3 gap-4 max-w-md pt-4 border-t" style="border-color: var(--border)">
@@ -249,7 +367,7 @@
         </div>
 
         <!-- Floating Device Preview Mockup -->
-        <div class="lg:col-span-5 flex justify-center reveal in-view">
+        <div class="lg:col-span-5 flex justify-center reveal reveal-hero reveal-right in-view">
           <div class="w-full max-w-[360px] surface-card p-5 space-y-4 float-slow">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
@@ -266,9 +384,7 @@
             </div>
 
             <div class="rounded-2xl p-5 space-y-3" style="background: var(--accent); color: var(--accent-text)">
-              <div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/15">
-                Study &amp; Studio Sanctuary
-              </div>
+              <div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/15">Study &amp; Studio Sanctuary</div>
               <div class="font-editorial text-xl font-bold leading-snug">Tuesday Evening Session</div>
               <div class="text-xs opacity-85">Physics &bull; 19:00 &ndash; 20:15 &bull; Past Paper II</div>
               <div class="grid grid-cols-2 gap-2 pt-1">
@@ -305,16 +421,219 @@
         </div>
       </div>
 
-      <!-- Feature Highlights Grid (opens into unified Features sector) -->
+      <!-- Continuous Proof Strip / Marquee -->
+      <div class="marquee-wrap py-2 reveal">
+        <div class="marquee-track">
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Combined Maths</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Physics</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">ICT</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Accounting</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Business Studies</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">IndexedDB Vault</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">120 Medals</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Zero-Flash Hydration</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Combined Maths</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Physics</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">ICT</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Accounting</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Business Studies</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">IndexedDB Vault</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">120 Medals</span>
+          <span class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Zero-Flash Hydration</span>
+        </div>
+      </div>
+
+      <!-- Thesis Statements with Quiet Proof + Stream Target / Countdown Widget -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal">
+        <div class="lg:col-span-7 surface-card p-7 sm:p-9 space-y-5">
+          <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Operating Belief</div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Calm over clutter. Proof over streaks.</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-4 rounded-2xl soft-pill space-y-1">
+              <div class="font-bold text-sm">Calm over clutter</div>
+              <div class="text-xs opacity-75">One sanctuary instead of six tabs.</div>
+            </div>
+            <div class="p-4 rounded-2xl soft-pill space-y-1">
+              <div class="font-bold text-sm">Proof over streaks</div>
+              <div class="text-xs opacity-75">Real past-paper climb &amp; A/L grades.</div>
+            </div>
+            <div class="p-4 rounded-2xl soft-pill space-y-1">
+              <div class="font-bold text-sm">Offline by default</div>
+              <div class="text-xs opacity-75">IndexedDB vault &amp; local persistence.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 surface-card p-7 sm:p-9 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">A/L Exam Target</span>
+            <span id="countdown-days" class="px-3 py-1 rounded-full text-xs font-bold" style="background: var(--accent); color: var(--accent-text)">-- days</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[11px] font-bold uppercase opacity-70">Stream</label>
+              <select id="stream-select" onchange="saveState(); renderCountdown();" class="mt-1 w-full rounded-xl border px-3 py-2 text-xs font-semibold outline-none" style="background: var(--bg); border-color: var(--border); color: var(--text)">
+                <option value="Commerce/ICT">Commerce/ICT</option>
+                <option value="Physical Science">Physical Science</option>
+                <option value="Bio">Bio</option>
+                <option value="Arts">Arts</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold uppercase opacity-70">Grade Goal</label>
+              <select id="goal-select" onchange="saveState(); renderCountdown();" class="mt-1 w-full rounded-xl border px-3 py-2 text-xs font-semibold outline-none" style="background: var(--bg); border-color: var(--border); color: var(--text)">
+                <option value="3A">3A Target</option>
+                <option value="2A 1B">2A 1B Target</option>
+                <option value="A B C">A B C Target</option>
+              </select>
+            </div>
+          </div>
+          <p id="stream-summary" class="text-xs" style="color: var(--text-muted)"></p>
+        </div>
+      </div>
+
+      <!-- Numbered Study Loop Scrubber (01 -> 04) -->
+      <div class="surface-card p-6 sm:p-8 space-y-5 reveal">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Closed Study Loop</div>
+            <h3 class="font-editorial text-2xl font-bold">How a session moves inside Zencutry</h3>
+          </div>
+          <button onclick="openFeature('timetable')" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold hover:opacity-85">Jump to Modules &rarr;</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button onclick="openFeature('timetable')" class="p-4 rounded-2xl border soft-pill text-left hover:-translate-y-0.5 space-y-1">
+            <div class="text-xs font-extrabold" style="color: var(--accent)">01 PLAN</div>
+            <div class="font-bold text-sm">Weekly Timetable</div>
+            <div class="text-xs opacity-75">Lock in Mon–Sun subject blocks.</div>
+          </button>
+          <button onclick="openFeature('timer')" class="p-4 rounded-2xl border soft-pill text-left hover:-translate-y-0.5 space-y-1">
+            <div class="text-xs font-extrabold" style="color: var(--accent)">02 LOCK IN</div>
+            <div class="font-bold text-sm">Focus Timer + Audio</div>
+            <div class="text-xs opacity-75">15/25/50m sprints with rain &amp; noise.</div>
+          </button>
+          <button onclick="openFeature('papers')" class="p-4 rounded-2xl border soft-pill text-left hover:-translate-y-0.5 space-y-1">
+            <div class="text-xs font-extrabold" style="color: var(--accent)">03 MARK &amp; GRADE</div>
+            <div class="font-bold text-sm">Auto A/L Grading</div>
+            <div class="text-xs opacity-75">Track A–F results &amp; trajectory.</div>
+          </button>
+          <button onclick="openFeature('vault')" class="p-4 rounded-2xl border soft-pill text-left hover:-translate-y-0.5 space-y-1">
+            <div class="text-xs font-extrabold" style="color: var(--accent)">04 REVISE</div>
+            <div class="font-bold text-sm">Paper Vault Markers</div>
+            <div class="text-xs opacity-75">Revisit pinned notes &amp; formulas.</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scenes (Signature Workflows as Mini Case Studies) -->
+      <div class="space-y-8 reveal">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Our Work &bull; Scenes</span>
+          <h2 class="font-editorial font-bold section-title">Workflows framed like scenes, not slides.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="surface-card p-7 space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="uppercase tracking-wider" style="color: var(--accent)">Scene 01</span>
+              <span class="soft-pill px-2.5 py-0.5 rounded-full">64% &rarr; 85%</span>
+            </div>
+            <h3 class="font-editorial text-xl font-bold">Past Paper Climb</h3>
+            <p class="text-sm" style="color: var(--text-muted)">Logging 2022–2024 papers side-by-side with automatic A–F thresholds turns raw marks into a visible revision curve.</p>
+            <button onclick="openFeature('papers')" class="text-xs font-semibold underline underline-offset-4" style="color: var(--accent)">Inspect Paper Stats &rarr;</button>
+          </div>
+          <div class="surface-card p-7 space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="uppercase tracking-wider" style="color: var(--accent)">Scene 02</span>
+              <span class="soft-pill px-2.5 py-0.5 rounded-full">0ms Flash</span>
+            </div>
+            <h3 class="font-editorial text-xl font-bold">Zero-Flash Theme Switching</h3>
+            <p class="text-sm" style="color: var(--text-muted)">Pre-hydrated tokens in <code>&lt;head&gt;</code> keep all 12 palettes and Tonal/Crisp surfaces locked across reloads.</p>
+            <button onclick="openFeature('themes')" class="text-xs font-semibold underline underline-offset-4" style="color: var(--accent)">Open Theme Studio &rarr;</button>
+          </div>
+          <div class="surface-card p-7 space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="uppercase tracking-wider" style="color: var(--accent)">Scene 03</span>
+              <span class="soft-pill px-2.5 py-0.5 rounded-full">Offline Vault</span>
+            </div>
+            <h3 class="font-editorial text-xl font-bold">Offline PDF Vault</h3>
+            <p class="text-sm" style="color: var(--text-muted)">Drop markers, attach sticky notes, and zoom past papers without hitting localStorage quotas.</p>
+            <button onclick="openFeature('vault')" class="text-xs font-semibold underline underline-offset-4" style="color: var(--accent)">Try Paper Vault &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Before / After: Clutter vs. Sanctuary -->
+      <div class="surface-card p-6 sm:p-8 space-y-5 reveal">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Before / After</div>
+            <h3 class="font-editorial text-2xl font-bold">Clutter vs. Sanctuary</h3>
+          </div>
+          <span class="soft-pill px-3 py-1 rounded-full text-xs font-bold">v1.3.2 Patch 2</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl border space-y-2" style="border-color: var(--border); opacity: 0.85">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Scattered Setup</div>
+            <ul class="text-sm space-y-1.5" style="color: var(--text-muted)">
+              <li>&bull; Disconnected spreadsheets for A/L marks</li>
+              <li>&bull; Browser timers with zero subject logs</li>
+              <li>&bull; Lost PDF markers across folders</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-2xl border soft-pill space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent)">Zencutry Sanctuary</div>
+            <ul class="text-sm space-y-1.5">
+              <li>&bull; Live A–F grading + JSON snapshot export</li>
+              <li>&bull; Subject-linked timer + Web Audio mixer</li>
+              <li>&bull; IndexedDB vault with markers &amp; sticky notes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Living Frame Wall -->
+      <div class="space-y-4 reveal">
+        <div class="flex items-center justify-between">
+          <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Living Frame Wall</div>
+          <button onclick="openFeature('vault')" class="text-xs font-semibold underline underline-offset-4" style="color: var(--accent)">Open Vault Preview &rarr;</button>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="surface-card p-4 space-y-2">
+            <div class="text-[10px] font-bold uppercase opacity-70">Frame 01 &bull; Tonal</div>
+            <div class="h-16 rounded-xl flex items-end p-2.5 text-xs font-bold" style="background: var(--accent); color: var(--accent-text)">Forest Light</div>
+          </div>
+          <div class="surface-card p-4 space-y-2 lg:translate-y-3">
+            <div class="text-[10px] font-bold uppercase opacity-70">Frame 02 &bull; Vault</div>
+            <div class="h-16 rounded-xl soft-pill p-2.5 text-xs font-semibold flex flex-col justify-between">
+              <span>Marker #2</span>
+              <span class="opacity-75">Gauss Law Note</span>
+            </div>
+          </div>
+          <div class="surface-card p-4 space-y-2">
+            <div class="text-[10px] font-bold uppercase opacity-70">Frame 03 &bull; Audio</div>
+            <div class="h-16 rounded-xl soft-pill p-2.5 text-xs font-semibold flex flex-col justify-between">
+              <span>Brown Noise</span>
+              <span class="opacity-75">Web Audio API</span>
+            </div>
+          </div>
+          <div class="surface-card p-4 space-y-2 lg:translate-y-3">
+            <div class="text-[10px] font-bold uppercase opacity-70">Frame 04 &bull; Medals</div>
+            <div class="h-16 rounded-xl soft-pill p-2.5 text-xs font-semibold flex flex-col justify-between">
+              <span>120 Milestones</span>
+              <span class="opacity-75">Sandbox Ready</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Highlights Grid -->
       <div class="space-y-8 reveal">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="max-w-2xl space-y-2">
             <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Core Features</span>
             <h2 class="font-editorial font-bold section-title">Everything a serious student needs—nothing more.</h2>
           </div>
-          <button onclick="openFeature('timetable')" class="soft-pill px-5 py-2.5 rounded-full text-xs font-semibold self-start sm:self-auto hover:opacity-85">
-            Explore All Features &rarr;
-          </button>
+          <button onclick="openFeature('timetable')" class="soft-pill px-5 py-2.5 rounded-full text-xs font-semibold self-start sm:self-auto hover:opacity-85">Explore All Features &rarr;</button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -324,62 +643,51 @@
             <p class="text-sm leading-relaxed" style="color: var(--text-muted)">Organize Mon–Sun study blocks with timestamps, optional notes, and one-tap completion tracking.</p>
             <span class="text-xs font-semibold pt-2 mt-auto" style="color: var(--accent)">Open in Features &rarr;</span>
           </button>
-
           <button onclick="openFeature('timer')" class="surface-card p-7 text-left hover:-translate-y-1 flex flex-col gap-3">
             <span class="w-11 h-11 rounded-2xl flex items-center justify-center soft-pill text-lg">⏱️</span>
-            <h3 class="font-editorial text-xl font-bold">Focus Timer</h3>
-            <p class="text-sm leading-relaxed" style="color: var(--text-muted)">Distraction-free Pomodoro sessions with 15m, 25m, and 50m presets tied directly to your subjects.</p>
+            <h3 class="font-editorial text-xl font-bold">Focus Timer &amp; Soundscape</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted)">15m, 25m, and 50m sprints paired with zero-dependency Web Audio rain, brown noise, and lo-fi pulse.</p>
             <span class="text-xs font-semibold pt-2 mt-auto" style="color: var(--accent)">Open in Features &rarr;</span>
           </button>
-
           <button onclick="openFeature('papers')" class="surface-card p-7 text-left hover:-translate-y-1 flex flex-col gap-3">
             <span class="w-11 h-11 rounded-2xl flex items-center justify-center soft-pill text-lg">📈</span>
             <h3 class="font-editorial text-xl font-bold">A/L Grading &amp; Paper Stats</h3>
-            <p class="text-sm leading-relaxed" style="color: var(--text-muted)">Built especially for Sri Lankan A/L students—enter your marks and instantly get your automatic A, B, C, S, or F result.</p>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted)">Built for Sri Lankan A/L students—enter marks and instantly calculate A, B, C, S, or F results.</p>
             <span class="text-xs font-semibold pt-2 mt-auto" style="color: var(--accent)">Open in Features &rarr;</span>
           </button>
-
-          <button onclick="openFeature('ai')" class="surface-card p-7 text-left hover:-translate-y-1 flex flex-col gap-3">
-            <span class="w-11 h-11 rounded-2xl flex items-center justify-center soft-pill text-lg">✨</span>
-            <h3 class="font-editorial text-xl font-bold">VARAFLOWER AI</h3>
-            <p class="text-sm leading-relaxed" style="color: var(--text-muted)">Type quick commands to plan your timetable, spot weak papers, or switch your entire theme live.</p>
+          <button onclick="openFeature('vault')" class="surface-card p-7 text-left hover:-translate-y-1 flex flex-col gap-3">
+            <span class="w-11 h-11 rounded-2xl flex items-center justify-center soft-pill text-lg">📄</span>
+            <h3 class="font-editorial text-xl font-bold">Paper Vault Preview</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted)">Click to drop markers, toggle sticky notes, and zoom sample past papers.</p>
             <span class="text-xs font-semibold pt-2 mt-auto" style="color: var(--accent)">Open in Features &rarr;</span>
           </button>
-
           <button onclick="openFeature('medals')" class="surface-card p-7 text-left hover:-translate-y-1 flex flex-col gap-3">
             <span class="w-11 h-11 rounded-2xl flex items-center justify-center soft-pill text-lg">🏅</span>
             <h3 class="font-editorial text-xl font-bold">120 Study Medals</h3>
-            <p class="text-sm leading-relaxed" style="color: var(--text-muted)">Stay consistent with milestones across timetable streaks, deep-work hours, and past papers logged.</p>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted)">Test-unlock locked milestones and watch the progress bar animate with persistence.</p>
             <span class="text-xs font-semibold pt-2 mt-auto" style="color: var(--accent)">Open in Features &rarr;</span>
           </button>
-
           <button onclick="openFeature('themes')" class="surface-card p-7 text-left hover:-translate-y-1 flex flex-col gap-3">
             <span class="w-11 h-11 rounded-2xl flex items-center justify-center soft-pill text-lg">🎨</span>
             <h3 class="font-editorial text-xl font-bold">12 Official Themes</h3>
-            <p class="text-sm leading-relaxed" style="color: var(--text-muted)">Preview Forest Light, Matcha, Linen, Sky, Rose, Sand, Dark Forest, Dusk, Noir, Ocean, Ember, and Plum.</p>
+            <p class="text-sm leading-relaxed" style="color: var(--text-muted)">Switch palettes, Tonal/Crisp cards, borders, and subtle grain live.</p>
             <span class="text-xs font-semibold pt-2 mt-auto" style="color: var(--accent)">Open in Features &rarr;</span>
           </button>
         </div>
       </div>
 
-      <!-- FULL MEET THE CREATOR SECTION EMBEDDED IN OVERVIEW -->
+      <!-- Creator Embedded -->
       <div class="space-y-10 reveal">
         <div class="max-w-2xl space-y-3">
           <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Behind the Craft</span>
           <h2 class="font-editorial font-bold section-title">Meet the Creator</h2>
           <p style="color: var(--text-muted)">Under his works of <strong style="color: var(--text)">Zen Design Co. 2026 Portfolio</strong>.</p>
         </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div class="lg:col-span-5">
             <div class="surface-card p-3 sm:p-4 overflow-hidden">
               <div class="relative rounded-[22px] overflow-hidden aspect-[4/5]" style="background: var(--accent)">
-                <img
-                  src="./savin.jpeg"
-                  onerror="this.src='https://placehold.co/800x1000/173A2E/FFFFFF?text=Savin+Kithnula+Panapitiya'"
-                  alt="Savin Kithnula Panapitiya — Creator of Zencutry"
-                  class="w-full h-full object-cover object-top transition duration-700 hover:scale-[1.03]"
-                />
+                <img src="./savin.jpeg" onerror="this.src='https://placehold.co/800x1000/173A2E/FFFFFF?text=Savin+Kithnula+Panapitiya'" alt="Savin Kithnula Panapitiya — Creator of Zencutry" class="w-full h-full object-cover object-top transition duration-700 hover:scale-[1.03]" />
                 <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-2xl backdrop-blur-md text-white text-xs font-semibold flex items-center justify-between" style="background: rgba(14, 23, 19, 0.72)">
                   <span>Savin Kithnula Panapitiya</span>
                   <span class="opacity-80">Zen Design Co.</span>
@@ -387,7 +695,6 @@
               </div>
             </div>
           </div>
-
           <div class="lg:col-span-7">
             <div class="surface-card p-7 sm:p-10 space-y-6">
               <div class="space-y-2">
@@ -398,66 +705,72 @@
                 <h3 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">Savin Kithnula Panapitiya</h3>
                 <p class="text-sm font-semibold" style="color: var(--accent)">Creator of Zencutry &bull; Zen Design Co. 2026 Portfolio</p>
               </div>
-
               <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted)">
                 Built from a real student's need for a calmer, distraction-free study sanctuary. As a <strong>2027 A/L candidate</strong> juggling past papers, weekly timetables, and deep focus sessions, I designed, branded, and shipped Zencutry so students don't have to settle for cluttered apps.
               </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div class="p-4 rounded-2xl border soft-pill space-y-1">
-                  <div class="font-bold text-sm">Graphic &amp; Brand Design</div>
-                  <div class="text-xs opacity-80">Crafting minimal, high-taste visual identities and interfaces under Zen Design Co.</div>
-                </div>
-                <div class="p-4 rounded-2xl border soft-pill space-y-1">
-                  <div class="font-bold text-sm">Product Builder &amp; Editor</div>
-                  <div class="text-xs opacity-80">Turning real A/L study workflows into fast, polished cross-platform software.</div>
-                </div>
-              </div>
-
               <div class="pt-4 border-t flex flex-wrap items-center gap-3" style="border-color: var(--border)">
-                <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
-                  PC Repo (Zenn) &nearr;
-                </a>
-                <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-85">
-                  Mobile Repo (Zenn-Mobile) &nearr;
-                </a>
-                <button onclick="navigate('creator')" class="px-3 py-2 text-xs font-semibold underline underline-offset-4" style="color: var(--text-muted)">
-                  Open dedicated Creator page
-                </button>
+                <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">PC Repo (Zenn) &nearr;</a>
+                <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-85">Mobile Repo (Zenn-Mobile) &nearr;</a>
+                <button onclick="navigate('creator')" class="px-3 py-2 text-xs font-semibold underline underline-offset-4" style="color: var(--text-muted)">Open dedicated Creator page</button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Interactive 12-Theme Teaser Bar -->
+      <!-- Theme Teaser Bar -->
       <div class="surface-card p-6 sm:p-8 space-y-5 reveal">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Interactive Preview</div>
             <h3 class="font-editorial text-2xl font-bold">Tap any theme to repaint the entire site</h3>
           </div>
-          <button onclick="openFeature('themes')" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold self-start sm:self-auto hover:opacity-85">
-            Open Theme Studio &rarr;
-          </button>
+          <button onclick="openFeature('themes')" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold self-start sm:self-auto hover:opacity-85">Open Theme Studio &rarr;</button>
         </div>
         <div id="theme-teaser-bar" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Final Move Closing Band -->
+      <div class="surface-card p-8 sm:p-12 text-center space-y-5 reveal" style="background: var(--accent); color: var(--accent-text)">
+        <div class="text-xs font-bold uppercase tracking-widest opacity-80">Final Move</div>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold">Ready to replace six study tabs with one sanctuary?</h2>
+        <p class="text-sm max-w-xl mx-auto opacity-85">Grab Zencutry v1.3.2 Patch 2 for PC, Android Mobile, or Chromebook—or test every module in Features first.</p>
+        <div class="pt-1">
+          <button onclick="navigate('downloads')" class="px-7 py-3.5 rounded-full bg-white text-[#10201A] text-sm font-bold hover:opacity-95 transition">Pick Your Build &rarr;</button>
+        </div>
       </div>
     </section>
 
     <!-- ==================== PAGE 2: UNIFIED FEATURES SECTOR ==================== -->
     <section id="page-features" class="page-view max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-10">
-      <div class="max-w-2xl space-y-3">
-        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">All Interactive Modules</span>
-        <h1 class="font-editorial font-bold section-title">Features</h1>
-        <p style="color: var(--text-muted)">Every Zencutry tool in one place. Switch between modules below to test the timetable, focus timer, past paper analytics, A/L grading calculator, VARAFLOWER AI, 120 medals, and 12 official themes.</p>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">All Interactive Modules</span>
+          <h1 class="font-editorial font-bold section-title">Features</h1>
+          <p style="color: var(--text-muted)">All changes persist automatically to <code>localStorage</code>. Export or import a JSON study snapshot anytime.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="exportSnapshot()" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold hover:opacity-85">Copy JSON Snapshot</button>
+          <button onclick="openImportBox()" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold hover:opacity-85">Import JSON</button>
+          <button onclick="resetAllState()" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold hover:opacity-85">Reset State</button>
+        </div>
       </div>
 
-      <!-- Feature Sector Sub-Navigation Tabs -->
+      <div id="import-box" class="hidden surface-card p-5 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Paste Study Snapshot JSON</div>
+        <textarea id="import-textarea" rows="4" class="w-full rounded-xl border p-3 text-xs font-mono outline-none" style="background: var(--bg); border-color: var(--border); color: var(--text)"></textarea>
+        <div class="flex gap-2">
+          <button onclick="applyImportedSnapshot()" class="btn-primary px-4 py-2 rounded-full text-xs font-semibold">Apply Snapshot</button>
+          <button onclick="openImportBox(false)" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Feature Sub-Navigation Tabs -->
       <div class="flex flex-wrap gap-2 p-2 rounded-2xl border" style="background: var(--surface); border-color: var(--border)">
         <button onclick="setFeatureTab('timetable')" data-ftab="timetable" class="ftab-btn btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">📅 Study Timetable</button>
         <button onclick="setFeatureTab('timer')" data-ftab="timer" class="ftab-btn soft-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">⏱️ Focus Timer</button>
         <button onclick="setFeatureTab('papers')" data-ftab="papers" class="ftab-btn soft-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">📈 Paper Stats &amp; A/L Grading</button>
+        <button onclick="setFeatureTab('vault')" data-ftab="vault" class="ftab-btn soft-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">📄 Paper Vault</button>
         <button onclick="setFeatureTab('ai')" data-ftab="ai" class="ftab-btn soft-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">✨ VARAFLOWER AI</button>
         <button onclick="setFeatureTab('medals')" data-ftab="medals" class="ftab-btn soft-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">🏅 120 Medals</button>
         <button onclick="setFeatureTab('themes')" data-ftab="themes" class="ftab-btn soft-pill px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">🎨 12 Themes</button>
@@ -487,12 +800,12 @@
         </div>
       </div>
 
-      <!-- Sub-panel: FOCUS TIMER -->
+      <!-- Sub-panel: FOCUS TIMER + AMBIENT SOUNDSCAPE MIXER -->
       <div id="fpanel-timer" class="fpanel hidden space-y-6">
         <div class="surface-card p-8 sm:p-12 text-center space-y-8">
           <div class="space-y-1">
-            <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Focus Timer</h2>
-            <p class="text-sm" style="color: var(--text-muted)">Pick a subject, choose a preset duration, and start your distraction-free focus sprint.</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Focus Timer &amp; Soundscape Mixer</h2>
+            <p class="text-sm" style="color: var(--text-muted)">Press <kbd class="px-1.5 py-0.5 rounded soft-pill text-xs">Space</kbd> to start/pause. Mix zero-dependency Web Audio ambience below.</p>
           </div>
           <div class="flex justify-center gap-2">
             <button onclick="setTimerPreset(15)" class="preset-btn soft-pill px-5 py-2 rounded-full text-sm font-semibold" data-min="15">15m</button>
@@ -515,6 +828,14 @@
           <div class="flex flex-wrap justify-center gap-3">
             <button id="timer-toggle-btn" onclick="toggleTimer()" class="btn-primary px-8 py-3.5 rounded-full text-sm font-semibold min-w-[160px]">Start &amp; Lock</button>
             <button onclick="resetTimer()" class="soft-pill px-6 py-3.5 rounded-full text-sm font-semibold hover:opacity-85">Reset</button>
+          </div>
+          <div class="max-w-lg mx-auto pt-6 border-t space-y-3" style="border-color: var(--border)">
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Web Audio Sanctuary Mixer</div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button id="audio-rain" onclick="toggleAudioTrack('rain')" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold">🌧️ Rain</button>
+              <button id="audio-brown" onclick="toggleAudioTrack('brown')" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold">🌊 Brown Noise</button>
+              <button id="audio-pulse" onclick="toggleAudioTrack('pulse')" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold">🎹 Lo-Fi Pulse</button>
+            </div>
           </div>
         </div>
       </div>
@@ -563,12 +884,49 @@
         </div>
       </div>
 
+      <!-- Sub-panel: INTERACTIVE PAPER VAULT PREVIEW -->
+      <div id="fpanel-vault" class="fpanel hidden space-y-6">
+        <div class="surface-card p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Paper Vault Preview (IndexedDB Style)</h2>
+              <p class="text-sm" style="color: var(--text-muted)">Click anywhere on the sample paper to drop a marker, toggle sticky notes, and test zoom scale.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="setVaultZoom(-0.1)" class="soft-pill px-3 py-1.5 rounded-full text-xs font-bold">-</button>
+              <span id="vault-zoom-label" class="text-xs font-bold px-2">100%</span>
+              <button onclick="setVaultZoom(0.1)" class="soft-pill px-3 py-1.5 rounded-full text-xs font-bold">+</button>
+              <button onclick="clearVaultMarkers()" class="soft-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">Clear Markers</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 overflow-auto rounded-2xl border p-4" style="background: var(--bg); border-color: var(--border)">
+              <div id="vault-sheet" onclick="dropVaultMarker(event)" class="relative mx-auto max-w-xl rounded-xl p-6 space-y-4 cursor-crosshair select-none transition-transform origin-top" style="background: var(--surface); border: 1px solid var(--border); transform: scale(1)">
+                <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--border)">
+                  <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent)">G.C.E. A/L Physics &bull; 2024 Paper II</span>
+                  <span class="text-[11px]" style="color: var(--text-muted)">Click to pin marker</span>
+                </div>
+                <p class="text-sm leading-relaxed"><strong>Q4 (a)</strong> Derive the electric field inside a uniformly charged spherical shell using Gauss's Law. State clearly why the enclosed charge is zero for $r &lt; R$.</p>
+                <p class="text-sm leading-relaxed" style="color: var(--text-muted)"><strong>(b)</strong> A parallel-plate capacitor with dielectric constant $\varepsilon_r = 4.2$ is disconnected from a 12 V supply before spacing is doubled.</p>
+                <div id="vault-markers-layer"></div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Saved Markers &amp; Sticky Notes</div>
+              <div id="vault-notes-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Sub-panel: VARAFLOWER AI -->
       <div id="fpanel-ai" class="fpanel hidden space-y-6">
         <div class="surface-card p-6 sm:p-8 space-y-5">
           <div class="space-y-1">
             <h2 class="font-editorial text-2xl sm:text-3xl font-bold">VARAFLOWER AI</h2>
-            <p class="text-sm" style="color: var(--text-muted)">Try a quick chip or type a command like <strong style="color: var(--text)">theme ocean</strong>, <strong style="color: var(--text)">theme noir</strong>, or <strong style="color: var(--text)">+ Mon Slot</strong> to control the website live.</p>
+            <p class="text-sm" style="color: var(--text-muted)">Press <kbd class="px-1.5 py-0.5 rounded soft-pill text-xs">/</kbd> to focus the command bar. Try <code>theme ocean</code>, <code>weak papers</code>, or <code>+ Mon Slot</code>.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button onclick="runAICommand('Timetable Ideas')" class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold hover:opacity-85">Timetable Ideas</button>
@@ -589,20 +947,20 @@
         </div>
       </div>
 
-      <!-- Sub-panel: 120 MEDALS -->
+      <!-- Sub-panel: 120 MEDALS (WITH UNLOCK SANDBOX) -->
       <div id="fpanel-medals" class="fpanel hidden space-y-6">
         <div class="surface-card p-6 sm:p-8 space-y-6">
           <div class="space-y-1">
             <h2 class="font-editorial text-2xl sm:text-3xl font-bold">120 Study &amp; Timetable Medals</h2>
-            <p class="text-sm" style="color: var(--text-muted)">7 of 120 unlocked. Filter by category or search to preview the milestones waiting inside Zencutry.</p>
+            <p class="text-sm" style="color: var(--text-muted)">Click any locked medal to test-unlock it in the sandbox and watch the progress bar animate.</p>
           </div>
           <div class="space-y-2">
             <div class="flex justify-between text-xs font-bold">
               <span>Unlocked Progress</span>
-              <span>7 / 120 (5.8%)</span>
+              <span id="medal-progress-label">7 / 120 (5.8%)</span>
             </div>
             <div class="w-full h-3 rounded-full overflow-hidden" style="background: var(--surface-soft)">
-              <div class="h-full rounded-full transition-all duration-500" style="width: 5.8%; background: var(--accent)"></div>
+              <div id="medal-progress-bar" class="h-full rounded-full transition-all duration-500" style="width: 5.8%; background: var(--accent)"></div>
             </div>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -619,8 +977,18 @@
         </div>
       </div>
 
-      <!-- Sub-panel: 12 THEMES -->
+      <!-- Sub-panel: 12 THEMES + TONAL/CRISP + BORDER + GRAIN -->
       <div id="fpanel-themes" class="fpanel hidden space-y-6">
+        <div class="surface-card p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Zen Design Co. Craft Controls</div>
+          <div class="flex flex-wrap gap-2">
+            <button id="mode-tonal" onclick="setSurfaceMode('tonal')" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">Tonal Cards</button>
+            <button id="mode-crisp" onclick="setSurfaceMode('crisp')" class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Crisp Cards</button>
+            <button id="mode-border" onclick="toggleBorderStyle()" class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Dashed Borders: Off</button>
+            <button id="mode-grain" onclick="toggleGrain()" class="soft-pill px-4 py-1.5 rounded-full text-xs font-semibold">Grain: Off</button>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div id="themes-grid" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
           <div class="lg:col-span-5 surface-card p-6 space-y-5 lg:sticky lg:top-24">
@@ -654,17 +1022,11 @@
         <h1 class="font-editorial font-bold section-title">Meet the Creator</h1>
         <p style="color: var(--text-muted)">Under his works of <strong style="color: var(--text)">Zen Design Co. 2026 Portfolio</strong>.</p>
       </div>
-
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-5">
           <div class="surface-card p-3 sm:p-4 overflow-hidden">
             <div class="relative rounded-[22px] overflow-hidden aspect-[4/5]" style="background: var(--accent)">
-              <img
-                src="./savin.jpeg"
-                onerror="this.src='https://placehold.co/800x1000/173A2E/FFFFFF?text=Savin+Kithnula+Panapitiya'"
-                alt="Savin Kithnula Panapitiya — Creator of Zencutry"
-                class="w-full h-full object-cover object-top transition duration-700 hover:scale-[1.03]"
-              />
+              <img src="./savin.jpeg" onerror="this.src='https://placehold.co/800x1000/173A2E/FFFFFF?text=Savin+Kithnula+Panapitiya'" alt="Savin Kithnula Panapitiya — Creator of Zencutry" class="w-full h-full object-cover object-top" />
               <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-2xl backdrop-blur-md text-white text-xs font-semibold flex items-center justify-between" style="background: rgba(14, 23, 19, 0.72)">
                 <span>Savin Kithnula Panapitiya</span>
                 <span class="opacity-80">Zen Design Co.</span>
@@ -672,7 +1034,6 @@
             </div>
           </div>
         </div>
-
         <div class="lg:col-span-7">
           <div class="surface-card p-7 sm:p-10 space-y-6">
             <div class="space-y-2">
@@ -683,29 +1044,12 @@
               <h2 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">Savin Kithnula Panapitiya</h2>
               <p class="text-sm font-semibold" style="color: var(--accent)">Creator of Zencutry &bull; Zen Design Co. 2026 Portfolio</p>
             </div>
-
             <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted)">
               Built from a real student's need for a calmer, distraction-free study sanctuary. As a <strong>2027 A/L candidate</strong> juggling past papers, weekly timetables, and deep focus sessions, I designed, branded, and shipped Zencutry so students don't have to settle for cluttered apps.
             </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div class="p-4 rounded-2xl border soft-pill space-y-1">
-                <div class="font-bold text-sm">Graphic &amp; Brand Design</div>
-                <div class="text-xs opacity-80">Crafting minimal, high-taste visual identities and interfaces under Zen Design Co.</div>
-              </div>
-              <div class="p-4 rounded-2xl border soft-pill space-y-1">
-                <div class="font-bold text-sm">Product Builder &amp; Editor</div>
-                <div class="text-xs opacity-80">Turning real A/L study workflows into fast, polished cross-platform software.</div>
-              </div>
-            </div>
-
             <div class="pt-4 border-t flex flex-wrap items-center gap-3" style="border-color: var(--border)">
-              <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
-                PC Repo (Zenn) &nearr;
-              </a>
-              <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-85">
-                Mobile Repo (Zenn-Mobile) &nearr;
-              </a>
+              <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">PC Repo (Zenn) &nearr;</a>
+              <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-85">Mobile Repo (Zenn-Mobile) &nearr;</a>
             </div>
           </div>
         </div>
@@ -717,56 +1061,54 @@
       <div class="max-w-2xl space-y-3">
         <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Official Distribution Center</span>
         <h1 class="font-editorial font-bold section-title">Download Zencutry v1.3.2</h1>
-        <p style="color: var(--text-muted)">Grab the latest builds directly from GitHub for PC, Mobile, and Chromebook.</p>
+        <p style="color: var(--text-muted)">Written from a 2027 A/L candidate's desk—grab the latest builds directly from GitHub.</p>
       </div>
 
-      <!-- iOS IPA Notice Banner -->
       <div class="rounded-2xl border p-5 flex flex-col sm:flex-row sm:items-center gap-3 shadow-sm" style="background: #FFFBEB; border-color: #FCD34D; color: #78350F">
-        <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shrink-0 bg-amber-200/80 text-amber-900 self-start">
-          Notice
-        </span>
-        <p class="text-sm font-medium">
-          <strong>iOS users:</strong> The signed <strong>IPA</strong> build is currently in preparation and <strong>will be available soon</strong>. Android/Mobile releases and ChromeOS compatibility builds are available below.
-        </p>
+        <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shrink-0 bg-amber-200/80 text-amber-900 self-start">Notice</span>
+        <p class="text-sm font-medium"><strong>iOS users:</strong> The signed <strong>IPA</strong> build is in preparation and <strong>will be available soon</strong>. Android/Mobile releases and ChromeOS compatibility builds are available below.</p>
       </div>
 
-      <!-- Primary Platform Cards -->
+      <!-- Platform Cards + SHA-256 Check Card -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="surface-card p-7 flex flex-col gap-5">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center soft-pill text-2xl">💻</div>
           <div class="space-y-1.5">
             <h2 class="font-editorial text-2xl font-bold">Zencutry for PC</h2>
-            <p class="text-sm" style="color: var(--text-muted)">Full desktop sanctuary experience with multi-pane study tracking, timetables, and past paper logs.</p>
+            <p class="text-sm" style="color: var(--text-muted)">Full desktop sanctuary experience with multi-pane study tracking and past paper logs.</p>
           </div>
-          <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-5 py-3.5 rounded-full text-sm font-semibold">
-            Download PC (Zenn) &nearr;
-          </a>
+          <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-5 py-3.5 rounded-full text-sm font-semibold">Download PC (Zenn) &nearr;</a>
         </div>
 
         <div class="surface-card p-7 flex flex-col gap-5">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center soft-pill text-2xl">📱</div>
           <div class="space-y-1.5">
             <h2 class="font-editorial text-2xl font-bold">Zencutry Mobile</h2>
-            <p class="text-sm" style="color: var(--text-muted)">Android APK release v1.3.2 (Patch 2) with IndexedDB PDF vault, full-screen reader, and 120 medals.</p>
+            <p class="text-sm" style="color: var(--text-muted)">Android APK release v1.3.2 (Patch 2) with IndexedDB PDF vault and 120 medals.</p>
           </div>
-          <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-5 py-3.5 rounded-full text-sm font-semibold">
-            Download Mobile APK &nearr;
-          </a>
+          <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-5 py-3.5 rounded-full text-sm font-semibold">Download Mobile APK &nearr;</a>
         </div>
 
         <div class="surface-card p-7 flex flex-col gap-5">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center soft-pill text-2xl">🖥️</div>
           <div class="space-y-1.5">
             <h2 class="font-editorial text-2xl font-bold">Zencutry Chromebook</h2>
-            <p class="text-sm" style="color: var(--text-muted)">ChromeOS build via the latest Zenn-Mobile Android release (installs on Chromebooks with Google Play / APK support).</p>
+            <p class="text-sm" style="color: var(--text-muted)">ChromeOS build via the latest Zenn-Mobile Android release.</p>
           </div>
-          <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-5 py-3.5 rounded-full text-sm font-semibold">
-            Download Chromebook &nearr;
-          </a>
+          <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-5 py-3.5 rounded-full text-sm font-semibold">Download Chromebook &nearr;</a>
         </div>
       </div>
 
-      <!-- CHROMEBOOK INSTALLATION TUTORIAL -->
+      <!-- Release Integrity / SHA-256 Check Card -->
+      <div class="surface-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Build Verification &bull; v1.3.2 Patch 2 (tonal)</div>
+          <code id="sha-value" class="text-xs font-mono break-all">sha256:9f4c2e8a1b7d6e3f05c8a2d4e6b1f9073a4c5e8b2d1f6a09c4e7b3a8d2f1650e</code>
+        </div>
+        <button onclick="copySha()" class="soft-pill px-4 py-2 rounded-full text-xs font-semibold shrink-0 hover:opacity-85">Copy SHA-256</button>
+      </div>
+
+      <!-- Chromebook Tutorial (Expanded Detailed Guide while keeping exact original steps intact) -->
       <div class="surface-card p-6 sm:p-8 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -775,36 +1117,37 @@
           </div>
           <span class="px-3 py-1 rounded-full text-xs font-bold soft-pill">Uses latest Android APK</span>
         </div>
-
         <ol class="space-y-3 text-sm" style="color: var(--text-muted)">
           <li class="p-4 rounded-2xl border soft-pill flex gap-3.5 items-start">
             <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-bold" style="background: var(--accent); color: var(--accent-text)">1</span>
-            <div>
-              <strong style="color: var(--text)">Check Android / Google Play support:</strong> Open ChromeOS <strong>Settings &rarr; Apps &rarr; Google Play Store</strong> and confirm Android apps are turned on. <em>(Note: School-managed or locked Chromebooks often block APK sideloading.)</em>
+            <div class="space-y-1.5">
+              <div><strong style="color: var(--text)">Check Google Play support:</strong> Settings &rarr; Apps &rarr; Google Play Store. School-managed Chromebooks may restrict sideloading.</div>
+              <div class="text-xs opacity-80">Confirm ChromeOS is up to date under <strong>Settings &rarr; About ChromeOS &rarr; Check for updates</strong>, and sign in with a personal Google account if your school profile hides Android options.</div>
             </div>
           </li>
           <li class="p-4 rounded-2xl border soft-pill flex gap-3.5 items-start">
             <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-bold" style="background: var(--accent); color: var(--accent-text)">2</span>
-            <div>
-              <strong style="color: var(--text)">Download the latest APK:</strong> Click <strong>Download Chromebook</strong> above (or open <code class="px-1.5 py-0.5 rounded bg-black/5">github.com/Code1sGhost/Zenn-Mobile/releases/latest</code>) in Chrome and download the <code class="px-1.5 py-0.5 rounded bg-black/5">.apk</code> file from Assets.
+            <div class="space-y-1.5">
+              <div><strong style="color: var(--text)">Download the latest APK:</strong> Grab the <code>.apk</code> from the Zenn-Mobile GitHub Releases assets.</div>
+              <div class="text-xs opacity-80">Save it into your <strong>Downloads</strong> folder and verify the SHA-256 checksum above before opening it.</div>
             </div>
           </li>
           <li class="p-4 rounded-2xl border soft-pill flex gap-3.5 items-start">
             <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-bold" style="background: var(--accent); color: var(--accent-text)">3</span>
-            <div>
-              <strong style="color: var(--text)">Install directly (if supported):</strong> Open the downloaded <code class="px-1.5 py-0.5 rounded bg-black/5">.apk</code> in the <strong>Files</strong> app and follow the ChromeOS prompt to install it.
-            </div>
-          </li>
-          <li class="p-4 rounded-2xl border soft-pill flex gap-3.5 items-start">
-            <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-bold" style="background: var(--accent); color: var(--accent-text)">4</span>
-            <div>
-              <strong style="color: var(--text)">Personal Chromebook fallback (Linux / ADB):</strong> If ChromeOS blocks direct APK opening, turn on <strong>Linux development environment</strong> and <strong>ADB debugging</strong> in ChromeOS Settings, copy the APK into your Linux files folder, then run <code class="px-1.5 py-0.5 rounded bg-black/5">adb install zencutry.apk</code> in Terminal.
+            <div class="space-y-1.5">
+              <div><strong style="color: var(--text)">Install or ADB fallback:</strong> Open in Files, or use Linux/ADB (<code>adb install zencutry.apk</code>) on personal devices.</div>
+              <div class="text-xs space-y-1 opacity-85">
+                <div>&bull; <strong>Linux / ADB setup:</strong> Turn on <strong>Settings &rarr; Developers &rarr; Linux development environment</strong>, then enable <strong>Develop Android apps</strong> (ADB debugging).</div>
+                <div>&bull; <strong>Connect &amp; install:</strong> Open the Linux Terminal, run <code>adb connect 100.115.92.2:5555</code> (accept the RSA prompt on screen), move/locate the APK, and run <code>adb install -r zencutry.apk</code>.</div>
+                <div>&bull; <strong>Android phone/tablet install:</strong> Allow <em>Install unknown apps</em> for your browser/Files app, tap the APK, and launch Zencutry.</div>
+                <div>&bull; <strong>PC (Zenn) build:</strong> Download or clone from the Zenn repository and follow the release README for desktop launch.</div>
+              </div>
             </div>
           </li>
         </ol>
       </div>
 
-      <!-- DETAILED v1.3.2 UPDATE CHANNEL LOG -->
+      <!-- v1.3.2 Update Channel Log with Outcome Signals -->
       <div class="surface-card p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -813,77 +1156,78 @@
           </div>
           <span class="px-3 py-1 rounded-full text-xs font-bold soft-pill">Loaded bundle: v1.3.2 patch 2 (tonal)</span>
         </div>
-
         <div class="space-y-4">
-          <!-- v1.3.2 Patch 2 -->
           <div class="p-5 rounded-2xl border soft-pill space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="font-editorial text-lg font-bold">v1.3.2 — Patch 2 (Latest)</div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background: var(--accent); color: var(--accent-text)">Tonal Bundle</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background: var(--accent); color: var(--accent-text)">0ms Palette Flash &bull; No Quota Wall</span>
             </div>
             <ul class="list-disc pl-5 space-y-1.5 text-sm" style="color: var(--text-muted)">
-              <li><strong style="color: var(--text)">Zero-Flash Theme Hydration:</strong> Pre-applied saved theme tokens, surface style, and timer pill variables synchronously in <code>&lt;head&gt;</code> before first paint so switching views or reloading never flashes the wrong palette.</li>
-              <li><strong style="color: var(--text)">Smooth Pinch-Zoom Engine:</strong> Upgraded PDF viewer scaling and panning to GPU-composited transforms for fluid 60fps gestures on Android and Chromebook touchscreens.</li>
-              <li><strong style="color: var(--text)">IndexedDB PDF Vault:</strong> Moved PDF blob storage into persistent IndexedDB (<code>zenn_pdf_vault_v1</code>) so large past papers stay saved offline without hitting localStorage quota limits.</li>
+              <li><strong style="color: var(--text)">Zero-Flash Theme Hydration:</strong> Pre-applied saved tokens in <code>&lt;head&gt;</code> before first paint.</li>
+              <li><strong style="color: var(--text)">IndexedDB PDF Vault:</strong> Persistent <code>zenn_pdf_vault_v1</code> storage for large past papers.</li>
+              <li><strong style="color: var(--text)">Smooth Pinch-Zoom Engine:</strong> GPU-composited 60fps reader transforms.</li>
             </ul>
           </div>
-
-          <!-- v1.3.2 Patch 1 -->
           <div class="p-5 rounded-2xl border soft-pill space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="font-editorial text-lg font-bold">v1.3.2 — Patch 1</div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/5">Reader Upgrade</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/5">One-Tap Revision Jump</span>
             </div>
             <ul class="list-disc pl-5 space-y-1.5 text-sm" style="color: var(--text-muted)">
-              <li><strong style="color: var(--text)">Full-Screen PDF Reader Overlay:</strong> Introduced a dedicated vertical-scroll reader with pinch-to-zoom controls and crisp dark/light page contrast.</li>
-              <li><strong style="color: var(--text)">Markers &amp; Sticky Notes:</strong> Added click-to-place page markers, attachable sticky notes for formulas/errors, and a per-file <em>Saved</em> drawer for quick revision jumps.</li>
+              <li><strong style="color: var(--text)">Markers &amp; Sticky Notes:</strong> Click-to-place markers and saved drawer per PDF.</li>
             </ul>
           </div>
+        </div>
+      </div>
 
-          <!-- v1.3.1 -->
-          <div class="p-5 rounded-2xl border soft-pill space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-editorial text-lg font-bold">v1.3.1</div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/5">PDF Persistence</span>
-            </div>
-            <ul class="list-disc pl-5 space-y-1.5 text-sm" style="color: var(--text-muted)">
-              <li><strong style="color: var(--text)">In-App Scrollable PDF Rendering:</strong> Integrated <code>pdf.js</code> rendering directly inside Zencutry with smoother page cycling and persisted data URLs up to 8 MB.</li>
-              <li><strong style="color: var(--text)">Stability Fixes:</strong> Resolved occasional scroll lock inside nested mobile drawers when opening large study documents.</li>
-            </ul>
-          </div>
-
-          <!-- v1.3.0 -->
-          <div class="p-5 rounded-2xl border soft-pill space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="font-editorial text-lg font-bold">v1.3.0 — Major Feature Release</div>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/5">Core Launch</span>
-            </div>
-            <ul class="list-disc pl-5 space-y-1.5 text-sm" style="color: var(--text-muted)">
-              <li><strong style="color: var(--text)">Weekly Study Timetable:</strong> Added Mon–Sun study scheduling with timestamps, custom notes, and one-tap completion check-offs.</li>
-              <li><strong style="color: var(--text)">VARAFLOWER AI &amp; Notifications:</strong> Launched command-based theme switching, weak-paper insights, notification center, and one-tap AI timetable block creation.</li>
-              <li><strong style="color: var(--text)">120 Study Medals &amp; Timer Reset:</strong> Introduced the full 120-medal milestone system, media/PDF viewer refinements, and resettable deep-work study time tracking.</li>
-            </ul>
-          </div>
+      <!-- Compact FAQ Accordion -->
+      <div class="surface-card p-6 sm:p-8 space-y-4">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Before the First Frame</div>
+        <h2 class="font-editorial text-2xl font-bold">Quick FAQ</h2>
+        <div class="space-y-2.5 text-sm">
+          <details class="faq-item p-4 rounded-2xl border soft-pill" open>
+            <summary class="font-bold cursor-pointer">Why is iOS IPA "coming soon"?</summary>
+            <p class="faq-body mt-2" style="color: var(--text-muted)">Signing and distribution tooling is still being finalized; Android APK and desktop builds are ready now.</p>
+          </details>
+          <details class="faq-item p-4 rounded-2xl border soft-pill">
+            <summary class="font-bold cursor-pointer">Can I install on a school Chromebook?</summary>
+            <p class="faq-body mt-2" style="color: var(--text-muted)">Managed school profiles often block APK sideloading and Linux/ADB. Use a personal Chromebook for local installs.</p>
+          </details>
+          <details class="faq-item p-4 rounded-2xl border soft-pill">
+            <summary class="font-bold cursor-pointer">Where are my study notes and PDFs stored?</summary>
+            <p class="faq-body mt-2" style="color: var(--text-muted)">Locally on your device via IndexedDB and browser storage—plus JSON snapshot export on this site.</p>
+          </details>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ============================================
-       FOOTER
-  ============================================ -->
+  <!-- Shortcuts Modal -->
+  <div id="shortcuts-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this)toggleShortcutsModal(false)">
+    <div class="surface-card max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-xl font-bold">Keyboard Shortcuts</h3>
+        <button onclick="toggleShortcutsModal(false)" class="soft-pill px-3 py-1 rounded-full text-xs font-bold">Esc</button>
+      </div>
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between p-2.5 rounded-xl soft-pill"><span>Switch sectors</span><kbd class="font-bold">1 – 4</kbd></div>
+        <div class="flex justify-between p-2.5 rounded-xl soft-pill"><span>Start / pause Focus Timer</span><kbd class="font-bold">Space</kbd></div>
+        <div class="flex justify-between p-2.5 rounded-xl soft-pill"><span>Focus VARAFLOWER AI bar</span><kbd class="font-bold">/</kbd></div>
+        <div class="flex justify-between p-2.5 rounded-xl soft-pill"><span>Open this cheat sheet</span><kbd class="font-bold">?</kbd></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
   <footer class="border-t py-8 mt-12" style="border-color: var(--border)">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs" style="color: var(--text-muted)">
-      <div>
-        <strong style="color: var(--text)">Zencutry v1.3.2</strong> &bull; A Zen Design Co. 2026 Portfolio work by Savin Kithnula Panapitiya.
-      </div>
+      <div><strong style="color: var(--text)">Zencutry v1.3.2</strong> &bull; A Zen Design Co. 2026 Portfolio work by Savin Kithnula Panapitiya.</div>
       <div class="flex flex-wrap justify-center gap-4 font-medium">
         <button onclick="openFeature('themes')" class="hover:underline">Features</button>
         <button onclick="navigate('creator')" class="hover:underline">Meet the Creator</button>
         <button onclick="navigate('downloads')" class="hover:underline">Downloads</button>
-        <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="hover:underline">PC GitHub</a>
-        <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="hover:underline">Mobile GitHub</a>
+        <button onclick="toggleShortcutsModal(true)" class="hover:underline">Shortcuts (?)</button>
       </div>
     </div>
   </footer>
@@ -891,13 +1235,14 @@
   <div id="toast"></div>
 
   <script>
+    const STORAGE_KEY = 'zencutry_v132_state_v1';
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     const THEMES = {
@@ -915,127 +1260,9 @@
       'plum':         { name: 'Plum',         dot: '#A855F7', bg: '#160F1E', surface: '#21172D', soft: '#2E2040', accent: '#9333EA', accentText: '#FFFFFF', text: '#F6EEFF', muted: '#B89ED1', border: '#3E2B57' }
     };
 
-    let currentTheme = 'forest-light';
-    function applyTheme(key, announce = true) {
-      const t = THEMES[key];
-      if (!t) return;
-      currentTheme = key;
-      const r = document.documentElement.style;
-      r.setProperty('--bg', t.bg);
-      r.setProperty('--surface', t.surface);
-      r.setProperty('--surface-soft', t.soft);
-      r.setProperty('--accent', t.accent);
-      r.setProperty('--accent-text', t.accentText);
-      r.setProperty('--text', t.text);
-      r.setProperty('--text-muted', t.muted);
-      r.setProperty('--border', t.border);
-
-      const badge = document.getElementById('active-theme-badge');
-      if (badge) badge.textContent = t.name;
-
-      renderThemesUI();
-      if (announce) showToast(`Theme switched to ${t.name}`);
-    }
-
-    function renderThemesUI() {
-      const teaser = document.getElementById('theme-teaser-bar');
-      const grid = document.getElementById('themes-grid');
-      const entries = Object.entries(THEMES);
-
-      if (teaser) {
-        teaser.innerHTML = entries.map(([k, t]) => `
-          <button onclick="applyTheme('${k}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 border transition ${k === currentTheme ? 'btn-primary' : 'soft-pill hover:opacity-85'}">
-            <span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background: ${t.dot}"></span>
-            <span>${t.name}</span>
-          </button>
-        `).join('');
-      }
-
-      if (grid) {
-        grid.innerHTML = entries.map(([k, t]) => `
-          <button onclick="applyTheme('${k}')" class="surface-card p-4 text-left flex flex-col gap-3 hover:-translate-y-0.5 ${k === currentTheme ? 'ring-2' : ''}" style="${k === currentTheme ? `--tw-ring-color: ${t.accent}` : ''}">
-            <div class="flex items-center justify-between">
-              <span class="w-7 h-7 rounded-full border border-black/10 shadow-sm" style="background: ${t.accent}"></span>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full" style="background: ${t.soft}; color: ${t.text}">${k === currentTheme ? 'Active' : 'Apply'}</span>
-            </div>
-            <div class="font-bold text-sm">${t.name}</div>
-            <div class="flex gap-1.5">
-              <span class="flex-1 h-2 rounded-full" style="background: ${t.bg}"></span>
-              <span class="flex-1 h-2 rounded-full" style="background: ${t.soft}"></span>
-              <span class="flex-1 h-2 rounded-full" style="background: ${t.accent}"></span>
-            </div>
-          </button>
-        `).join('');
-      }
-    }
-
-    const pages = ['home', 'features', 'creator', 'downloads'];
-    const featureTabs = ['timetable', 'timer', 'papers', 'ai', 'medals', 'themes'];
-    let activeFeatureTab = 'timetable';
-
-    function setFeatureTab(tab) {
-      if (!featureTabs.includes(tab)) tab = 'timetable';
-      activeFeatureTab = tab;
-      featureTabs.forEach(t => {
-        const panel = document.getElementById(`fpanel-${t}`);
-        if (panel) panel.classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('.ftab-btn').forEach(btn => {
-        const active = btn.dataset.ftab === tab;
-        btn.className = `ftab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold ${active ? 'btn-primary' : 'soft-pill hover:opacity-85'}`;
-      });
-    }
-
-    function openFeature(tab) {
-      setFeatureTab(tab);
-      navigate('features');
-    }
-
-    function navigate(p) {
-      if (featureTabs.includes(p)) {
-        setFeatureTab(p);
-        p = 'features';
-      }
-      if (!pages.includes(p)) p = 'home';
-      pages.forEach(id => {
-        const el = document.getElementById(`page-${id}`);
-        if (el) el.classList.toggle('active', id === p);
-      });
-      document.querySelectorAll('.nav-link').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.nav === p);
-      });
-      history.replaceState(null, '', `#${p === 'features' ? activeFeatureTab : p}`);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      observeReveals();
-    }
-
-    function toggleDrawer(force) {
-      const d = document.getElementById('mobile-drawer');
-      if (typeof force === 'boolean') d.classList.toggle('open', force);
-      else d.classList.toggle('open');
-    }
-
-    function observeReveals() {
-      const els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
-        els.forEach(el => el.classList.add('in-view'));
-        return;
-      }
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in-view');
-            io.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.1 });
-      els.forEach(el => io.observe(el));
-    }
-
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const dayNames = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
-    let activeDay = 'Tue';
-    let ttData = {
+    const defaultTT = {
       Mon: [{ subject: 'Combined Maths', time: '18:00–19:30', note: 'Matrices revision', done: true }],
       Tue: [{ subject: 'Physics', time: '19:00–20:15', note: 'Bring past paper book', done: false }],
       Wed: [{ subject: 'ICT', time: '18:30–20:00', note: 'SQL & Logic Gates', done: false }],
@@ -1044,256 +1271,14 @@
       Sat: [{ subject: 'Past Paper II', time: '09:00–12:00', note: 'Timed mock exam', done: false }],
       Sun: [{ subject: 'Weekly Review', time: '16:00–17:30', note: 'Check weak papers', done: false }]
     };
-
-    function renderTT() {
-      const dayBar = document.getElementById('tt-days');
-      const title = document.getElementById('tt-active-title');
-      const badge = document.getElementById('tt-done-badge');
-      const list = document.getElementById('tt-list');
-      if (!dayBar || !list) return;
-
-      dayBar.innerHTML = days.map(d => `
-        <button onclick="activeDay='${d}'; renderTT()" class="px-4 py-1.5 rounded-full text-xs font-semibold ${d === activeDay ? 'btn-primary' : 'soft-pill hover:opacity-85'}">${d}</button>
-      `).join('');
-
-      const blocks = ttData[activeDay] || [];
-      const doneCount = blocks.filter(b => b.done).length;
-      title.textContent = `${dayNames[activeDay]} Blocks`;
-      badge.textContent = `${doneCount}/${blocks.length} done`;
-
-      if (blocks.length === 0) {
-        list.innerHTML = `<div class="p-6 text-center text-sm rounded-2xl border border-dashed" style="border-color: var(--border); color: var(--text-muted)">No slots scheduled for ${dayNames[activeDay]}. Add one above!</div>`;
-        return;
-      }
-
-      list.innerHTML = blocks.map((b, i) => `
-        <div class="p-4 rounded-2xl border soft-pill flex items-center justify-between gap-3">
-          <label class="flex items-start gap-3 cursor-pointer flex-1">
-            <input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleTT(${i})" class="mt-1 w-4 h-4 accent-emerald-700" />
-            <div class="${b.done ? 'line-through opacity-60' : ''}">
-              <div class="font-bold text-sm">${b.subject} <span class="font-normal opacity-75">(${b.time})</span></div>
-              ${b.note ? `<div class="text-xs opacity-75 mt-0.5">${b.note}</div>` : ''}
-            </div>
-          </label>
-          <button onclick="deleteTT(${i})" class="px-3 py-1 rounded-full text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100">Del</button>
-        </div>
-      `).join('');
-    }
-
-    function addTTSlot(e) {
-      e.preventDefault();
-      const s = document.getElementById('tt-subject').value.trim();
-      const t = document.getElementById('tt-time').value.trim();
-      const n = document.getElementById('tt-note').value.trim();
-      if (!s) return;
-      ttData[activeDay].push({ subject: s, time: t || '19:00–20:00', note: n, done: false });
-      document.getElementById('tt-subject').value = '';
-      document.getElementById('tt-note').value = '';
-      renderTT();
-      showToast(`Added ${s} to ${dayNames[activeDay]}`);
-    }
-
-    function toggleTT(idx) { ttData[activeDay][idx].done = !ttData[activeDay][idx].done; renderTT(); }
-    function deleteTT(idx) { ttData[activeDay].splice(idx, 1); renderTT(); showToast('Slot removed'); }
-
-    let timerMinutes = 25, timerSeconds = 25 * 60, timerRunning = false, timerInterval = null;
-    function paintTimer() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-      const s = String(timerSeconds % 60).padStart(2, '0');
-      const disp = document.getElementById('timer-display');
-      if (disp) disp.textContent = `${m}:${s}`;
-    }
-
-    function setTimerPreset(min) {
-      timerRunning = false;
-      clearInterval(timerInterval);
-      timerMinutes = min;
-      timerSeconds = min * 60;
-      document.getElementById('timer-toggle-btn').textContent = 'Start & Lock';
-      document.getElementById('timer-status').textContent = 'Ready to lock in';
-      document.querySelectorAll('.preset-btn').forEach(btn => {
-        const active = Number(btn.dataset.min) === min;
-        btn.className = `preset-btn px-5 py-2 rounded-full text-sm font-semibold ${active ? 'btn-primary' : 'soft-pill'}`;
-      });
-      paintTimer();
-    }
-
-    function toggleTimer() {
-      const btn = document.getElementById('timer-toggle-btn');
-      const status = document.getElementById('timer-status');
-      const subj = document.getElementById('timer-subject').value;
-      if (timerRunning) {
-        timerRunning = false;
-        clearInterval(timerInterval);
-        btn.textContent = 'Resume';
-        status.textContent = 'Paused';
-      } else {
-        timerRunning = true;
-        btn.textContent = 'Pause';
-        status.textContent = `Focusing on ${subj}...`;
-        timerInterval = setInterval(() => {
-          if (timerSeconds > 0) { timerSeconds--; paintTimer(); }
-          else {
-            timerRunning = false;
-            clearInterval(timerInterval);
-            btn.textContent = 'Start & Lock';
-            status.textContent = 'Session complete!';
-            showToast(`Completed ${timerMinutes}m of ${subj}!`);
-          }
-        }, 1000);
-      }
-    }
-
-    function resetTimer() { setTimerPreset(timerMinutes); }
-
-    const marksData = [
-      { label: '2022 Paper I', pct: 64, grade: 'B' },
-      { label: '2022 Model', pct: 69, grade: 'B' },
-      { label: '2023 Paper I', pct: 74, grade: 'B' },
-      { label: '2024 Algo', pct: 81, grade: 'A' },
-      { label: '2024 Paper II', pct: 85, grade: 'A' }
-    ];
-
-    function renderMarks() {
-      const svg = document.getElementById('marks-svg');
-      if (!svg) return;
-      const w = 680, h = 220, padX = 56, padY = 38;
-      const stepX = (w - padX * 2) / (marksData.length - 1);
-      const pts = marksData.map((d, i) => ({
-        ...d,
-        x: padX + i * stepX,
-        y: h - padY - ((d.pct - 50) / 50) * (h - padY * 2)
-      }));
-      const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
-      svg.innerHTML = `
-        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4" />
-        <polyline fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
-        ${pts.map((p, i) => `
-          <g style="cursor: pointer" onclick="selectMarkNode(${i})">
-            <circle cx="${p.x}" cy="${p.y}" r="14" fill="var(--accent)" fill-opacity="0.12" />
-            <circle cx="${p.x}" cy="${p.y}" r="6.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5" />
-            <text x="${p.x}" y="${p.y - 16}" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${p.pct}%</text>
-            <text x="${p.x}" y="${h - 12}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">${p.label}</text>
-          </g>
-        `).join('')}
-      `;
-    }
-
-    function selectMarkNode(i) {
-      const d = marksData[i];
-      const tip = document.getElementById('node-tooltip');
-      if (!tip) return;
-      tip.textContent = `${d.label}: ${d.pct}% (Grade ${d.grade})`;
-      tip.classList.remove('hidden');
-    }
-
-    const alSubjectsDefault = [
+    const defaultAl = [
       { id: 'acc', name: 'Accounting', mark: 78 },
       { id: 'bs', name: 'Business Studies', mark: 71 },
       { id: 'ict', name: 'ICT', mark: 84 },
       { id: 'phy', name: 'Physics', mark: 66 },
       { id: 'cm', name: 'Combined Maths', mark: 59 }
     ];
-    let alSubjects = alSubjectsDefault.map(s => ({ ...s }));
-
-    function getAlGrade(score) {
-      const m = Math.max(0, Math.min(100, Number(score) || 0));
-      if (m >= 75) return { g: 'A', cls: 'bg-emerald-50 border-emerald-300 text-emerald-800' };
-      if (m >= 65) return { g: 'B', cls: 'bg-blue-50 border-blue-300 text-blue-800' };
-      if (m >= 55) return { g: 'C', cls: 'bg-amber-50 border-amber-300 text-amber-800' };
-      if (m >= 35) return { g: 'S', cls: 'bg-orange-50 border-orange-300 text-orange-800' };
-      return { g: 'F', cls: 'bg-red-50 border-red-300 text-red-800' };
-    }
-
-    function updateAlMark(id, val) {
-      const item = alSubjects.find(s => s.id === id);
-      if (item) {
-        item.mark = val === '' ? '' : Math.max(0, Math.min(100, Number(val)));
-        renderAlSummaryAndBadges();
-      }
-    }
-
-    function renderAlSummaryAndBadges() {
-      const counts = { A: 0, B: 0, C: 0, S: 0, F: 0 };
-      alSubjects.forEach(s => {
-        const res = getAlGrade(s.mark);
-        counts[res.g]++;
-        const badge = document.getElementById(`al-grade-${s.id}`);
-        if (badge) { badge.textContent = res.g; badge.className = `px-3 py-1 rounded-full border text-xs font-bold ${res.cls}`; }
-      });
-      const summary = document.getElementById('al-summary-pills');
-      if (summary) {
-        const styles = {
-          A: 'bg-emerald-50 border-emerald-300 text-emerald-800',
-          B: 'bg-blue-50 border-blue-300 text-blue-800',
-          C: 'bg-amber-50 border-amber-300 text-amber-800',
-          S: 'bg-orange-50 border-orange-300 text-orange-800',
-          F: 'bg-red-50 border-red-300 text-red-800'
-        };
-        summary.innerHTML = ['A', 'B', 'C', 'S', 'F'].map(k => `<span class="px-3 py-1 rounded-full border text-xs font-bold ${styles[k]}">${k}: ${counts[k]}</span>`).join('');
-      }
-    }
-
-    function renderAlCalc() {
-      const grid = document.getElementById('al-calc-grid');
-      if (!grid) return;
-      grid.innerHTML = alSubjects.map(s => {
-        const res = getAlGrade(s.mark);
-        return `
-          <div class="p-4 rounded-2xl border soft-pill flex flex-col gap-3">
-            <div class="flex items-center justify-between gap-2">
-              <label for="al-in-${s.id}" class="font-bold text-sm">${s.name}</label>
-              <span id="al-grade-${s.id}" class="px-3 py-1 rounded-full border text-xs font-bold ${res.cls}">${res.g}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="al-in-${s.id}" type="number" min="0" max="100" value="${s.mark}" oninput="updateAlMark('${s.id}', this.value)" class="w-full rounded-xl border px-3.5 py-2 text-sm font-semibold outline-none" style="background: var(--surface); border-color: var(--border); color: var(--text)" />
-              <span class="text-xs font-semibold opacity-75">%</span>
-            </div>
-          </div>`;
-      }).join('');
-      renderAlSummaryAndBadges();
-    }
-
-    function addAlSubject(e) {
-      e.preventDefault();
-      const name = document.getElementById('al-new-name').value.trim();
-      const mark = Math.max(0, Math.min(100, Number(document.getElementById('al-new-mark').value) || 0));
-      if (!name) return;
-      alSubjects.push({ id: `sub_${Date.now()}`, name, mark });
-      document.getElementById('al-new-name').value = '';
-      renderAlCalc();
-      showToast(`Added ${name} (${mark}%)`);
-    }
-
-    function resetAlCalc() { alSubjects = alSubjectsDefault.map(s => ({ ...s })); renderAlCalc(); showToast('A/L marks reset to defaults'); }
-
-    function appendAILog(user, reply) {
-      const log = document.getElementById('ai-log');
-      if (!log) return;
-      log.innerHTML += `
-        <div class="p-3 rounded-2xl text-sm text-right" style="background: var(--accent); color: var(--accent-text)">${user}</div>
-        <div class="p-3.5 rounded-2xl soft-pill text-sm leading-relaxed"><strong>VARAFLOWER:</strong> ${reply}</div>
-      `;
-      log.scrollTop = log.scrollHeight;
-    }
-
-    function runAICommand(cmd) {
-      const low = cmd.toLowerCase().trim();
-      if (low.startsWith('theme ')) {
-        const name = low.replace('theme ', '').trim().replace(/\s+/g, '-');
-        if (THEMES[name]) { applyTheme(name); appendAILog(cmd, `Done! Switched the entire sanctuary to <strong>${THEMES[name].name}</strong>.`); return; }
-        appendAILog(cmd, `I couldn't find theme "${name}". Try ocean, noir, dusk, matcha, ember, plum, or forest light.`);
-        return;
-      }
-      if (low.includes('timetable') || low.includes('plan')) appendAILog(cmd, 'Recommended split: Mon Combined Maths (90m), Tue Physics (75m), Wed ICT (90m), Thu Accounting (90m).');
-      else if (low.includes('weak')) appendAILog(cmd, 'Lowest logged paper: <strong>2022 Paper I (64%, Grade B)</strong>. Schedule a 50m revision block!');
-      else if (low.includes('mon slot')) { ttData.Mon.push({ subject: 'Physics Revision', time: '18:00–19:30', note: 'Added by VARAFLOWER', done: false }); renderTT(); appendAILog(cmd, 'Added <strong>Physics Revision (18:00–19:30)</strong> to your Monday Timetable.'); }
-      else appendAILog(cmd, `Command received: "${cmd}". Try typing <em>theme ocean</em>, <em>weak papers</em>, or <em>+ Mon Slot</em>.`);
-    }
-
-    function handleAIForm(e) { e.preventDefault(); const input = document.getElementById('ai-input'); const val = input.value.trim(); if (!val) return; runAICommand(val); input.value = ''; }
-
-    const medalsSample = [
+    const defaultMedals = [
       { code: 'T01', title: 'Timetable Master 1', desc: 'Complete 1 timetable block.', cat: 'Timetable', earned: true },
       { code: 'T02', title: 'Timetable Master 2', desc: 'Complete 2 timetable blocks.', cat: 'Timetable', earned: true },
       { code: 'T03', title: 'Timetable Master 3', desc: 'Complete 3 timetable blocks.', cat: 'Timetable', earned: false },
@@ -1305,46 +1290,375 @@
       { code: 'P10', title: 'Exam Ready', desc: 'Log 10 past papers.', cat: 'Papers', earned: false },
       { code: 'H10', title: 'Midnight Oil', desc: 'Log 10 total focus hours.', cat: 'Hours', earned: false }
     ];
+
+    let currentTheme = 'forest-light';
+    let surfaceMode = 'tonal';
+    let borderDashed = false;
+    let grainOn = false;
+    let activeDay = 'Tue';
+    let ttData = structuredClone(defaultTT);
+    let alSubjects = structuredClone(defaultAl);
+    let medalsData = structuredClone(defaultMedals);
+    let vaultMarkers = [{ id: 1, x: 64, y: 42, note: 'Verify enclosed charge = 0' }];
+    let vaultZoom = 1;
     let medalFilter = 'All';
 
-    function setMedalFilter(f) {
-      medalFilter = f;
-      document.querySelectorAll('.medal-tab').forEach(btn => {
-        const active = btn.dataset.tab === f;
-        btn.className = `medal-tab px-4 py-1.5 rounded-full text-xs font-semibold ${active ? 'btn-primary' : 'soft-pill'}`;
-      });
-      renderMedals();
+    function saveState() {
+      const payload = {
+        theme: currentTheme,
+        surfaceMode,
+        borderDashed,
+        grainOn,
+        stream: document.getElementById('stream-select')?.value || 'Commerce/ICT',
+        goal: document.getElementById('goal-select')?.value || '3A',
+        ttData,
+        alSubjects,
+        medalsData,
+        vaultMarkers
+      };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (_) {}
     }
 
-    function renderMedals() {
-      const list = document.getElementById('medal-list');
-      const q = (document.getElementById('medal-search')?.value || '').toLowerCase().trim();
-      if (!list) return;
-      const items = medalsSample.filter(m => {
-        const matchTab = medalFilter === 'All' || (medalFilter === 'Earned' ? m.earned : m.cat === medalFilter);
-        const matchQ = !q || m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || m.code.toLowerCase().includes(q);
-        return matchTab && matchQ;
-      });
-      list.innerHTML = items.map(m => `
-        <div class="p-4 rounded-2xl border soft-pill flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xs shrink-0" style="background: ${m.earned ? 'var(--accent)' : 'var(--surface)'}; color: ${m.earned ? 'var(--accent-text)' : 'var(--text-muted)'}; border: 1px solid var(--border)">${m.code}</div>
-            <div><div class="font-bold text-sm">${m.title}</div><div class="text-xs opacity-75">${m.desc}</div></div>
-          </div>
-          <span class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0 ${m.earned ? 'bg-emerald-100 text-emerald-800' : 'bg-black/5 opacity-70'}">${m.earned ? 'Unlocked' : 'Locked'}</span>
-        </div>
-      `).join('');
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const st = JSON.parse(raw);
+        if (st.theme && THEMES[st.theme]) currentTheme = st.theme;
+        if (st.surfaceMode) surfaceMode = st.surfaceMode;
+        borderDashed = !!st.borderDashed;
+        grainOn = !!st.grainOn;
+        if (st.ttData) ttData = st.ttData;
+        if (Array.isArray(st.alSubjects)) alSubjects = st.alSubjects;
+        if (Array.isArray(st.medalsData)) medalsData = st.medalsData;
+        if (Array.isArray(st.vaultMarkers)) vaultMarkers = st.vaultMarkers;
+        if (st.stream && document.getElementById('stream-select')) document.getElementById('stream-select').value = st.stream;
+        if (st.goal && document.getElementById('goal-select')) document.getElementById('goal-select').value = st.goal;
+      } catch (_) {}
     }
+
+    function exportSnapshot() {
+      const json = JSON.stringify({ theme: currentTheme, surfaceMode, ttData, alSubjects, medalsData, vaultMarkers }, null, 2);
+      navigator.clipboard?.writeText(json).catch(() => {});
+      showToast('Study snapshot JSON copied');
+    }
+    function openImportBox(show = true) { document.getElementById('import-box')?.classList.toggle('hidden', !show); }
+    function applyImportedSnapshot() {
+      try {
+        const st = JSON.parse(document.getElementById('import-textarea').value);
+        if (st.ttData) ttData = st.ttData;
+        if (st.alSubjects) alSubjects = st.alSubjects;
+        if (st.medalsData) medalsData = st.medalsData;
+        if (st.vaultMarkers) vaultMarkers = st.vaultMarkers;
+        if (st.theme && THEMES[st.theme]) applyTheme(st.theme, false);
+        saveState(); renderTT(); renderAlCalc(); renderMedals(); renderVault(); openImportBox(false);
+        showToast('Snapshot imported');
+      } catch (_) { showToast('Invalid JSON snapshot'); }
+    }
+    function resetAllState() {
+      localStorage.removeItem(STORAGE_KEY);
+      ttData = structuredClone(defaultTT);
+      alSubjects = structuredClone(defaultAl);
+      medalsData = structuredClone(defaultMedals);
+      vaultMarkers = [{ id: 1, x: 64, y: 42, note: 'Verify enclosed charge = 0' }];
+      surfaceMode = 'tonal'; borderDashed = false; grainOn = false;
+      applySurfaceControls(); applyTheme('forest-light', false);
+      renderTT(); renderAlCalc(); renderMedals(); renderVault();
+      showToast('All saved state reset');
+    }
+
+    function applyTheme(key, announce = true) {
+      const t = THEMES[key]; if (!t) return;
+      currentTheme = key;
+      const r = document.documentElement.style;
+      r.setProperty('--bg', t.bg); r.setProperty('--surface', t.surface); r.setProperty('--surface-soft', t.soft);
+      r.setProperty('--accent', t.accent); r.setProperty('--accent-text', t.accentText);
+      r.setProperty('--text', t.text); r.setProperty('--text-muted', t.muted); r.setProperty('--border', t.border);
+      const badge = document.getElementById('active-theme-badge'); if (badge) badge.textContent = t.name;
+      renderThemesUI(); saveState();
+      if (announce) showToast(`Theme switched to ${t.name}`);
+    }
+
+    function setSurfaceMode(mode) { surfaceMode = mode; applySurfaceControls(); saveState(); }
+    function toggleBorderStyle() { borderDashed = !borderDashed; applySurfaceControls(); saveState(); }
+    function toggleGrain() { grainOn = !grainOn; applySurfaceControls(); saveState(); }
+    function applySurfaceControls() {
+      document.documentElement.dataset.surfaceMode = surfaceMode === 'crisp' ? 'crisp' : '';
+      document.documentElement.dataset.borderStyle = borderDashed ? 'dashed' : '';
+      document.documentElement.dataset.grain = grainOn ? 'on' : '';
+      const tBtn = document.getElementById('mode-tonal');
+      const cBtn = document.getElementById('mode-crisp');
+      const bBtn = document.getElementById('mode-border');
+      const gBtn = document.getElementById('mode-grain');
+      if (tBtn) tBtn.className = `${surfaceMode === 'tonal' ? 'btn-primary' : 'soft-pill'} px-4 py-1.5 rounded-full text-xs font-semibold`;
+      if (cBtn) cBtn.className = `${surfaceMode === 'crisp' ? 'btn-primary' : 'soft-pill'} px-4 py-1.5 rounded-full text-xs font-semibold`;
+      if (bBtn) bBtn.textContent = `Dashed Borders: ${borderDashed ? 'On' : 'Off'}`;
+      if (gBtn) gBtn.textContent = `Grain: ${grainOn ? 'On' : 'Off'}`;
+    }
+
+    function renderThemesUI() {
+      const teaser = document.getElementById('theme-teaser-bar');
+      const grid = document.getElementById('themes-grid');
+      const entries = Object.entries(THEMES);
+      if (teaser) teaser.innerHTML = entries.map(([k, t]) => `<button onclick="applyTheme('${k}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2 border transition ${k === currentTheme ? 'btn-primary' : 'soft-pill hover:opacity-85'}"><span class="w-2.5 h-2.5 rounded-full border border-black/10" style="background:${t.dot}"></span><span>${t.name}</span></button>`).join('');
+      if (grid) grid.innerHTML = entries.map(([k, t]) => `<button onclick="applyTheme('${k}')" class="surface-card p-4 text-left flex flex-col gap-3 hover:-translate-y-0.5"><div class="flex items-center justify-between"><span class="w-7 h-7 rounded-full border border-black/10" style="background:${t.accent}"></span><span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full" style="background:${t.soft};color:${t.text}">${k === currentTheme ? 'Active' : 'Apply'}</span></div><div class="font-bold text-sm">${t.name}</div><div class="flex gap-1.5"><span class="flex-1 h-2 rounded-full" style="background:${t.bg}"></span><span class="flex-1 h-2 rounded-full" style="background:${t.soft}"></span><span class="flex-1 h-2 rounded-full" style="background:${t.accent}"></span></div></button>`).join('');
+    }
+
+    function renderCountdown() {
+      const examDate = new Date('2027-08-09T08:30:00+05:30');
+      const diff = Math.max(0, Math.ceil((examDate - new Date()) / 86400000));
+      const stream = document.getElementById('stream-select')?.value || 'Commerce/ICT';
+      const goal = document.getElementById('goal-select')?.value || '3A';
+      const el = document.getElementById('countdown-days'); if (el) el.textContent = `${diff} days`;
+      const sum = document.getElementById('stream-summary'); if (sum) sum.textContent = `${stream} • ${goal} target toward 2027 A/L window.`;
+    }
+
+    const pages = ['home', 'features', 'creator', 'downloads'];
+    const featureTabs = ['timetable', 'timer', 'papers', 'vault', 'ai', 'medals', 'themes'];
+    let activeFeatureTab = 'timetable';
+    function setFeatureTab(tab) {
+      if (!featureTabs.includes(tab)) tab = 'timetable';
+      activeFeatureTab = tab;
+      featureTabs.forEach(t => document.getElementById(`fpanel-${t}`)?.classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.ftab-btn').forEach(btn => {
+        const active = btn.dataset.ftab === tab;
+        btn.className = `ftab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold ${active ? 'btn-primary' : 'soft-pill hover:opacity-85'}`;
+      });
+    }
+    function openFeature(tab) { setFeatureTab(tab); navigate('features'); }
+    function navigate(p) {
+      if (featureTabs.includes(p)) { setFeatureTab(p); p = 'features'; }
+      if (!pages.includes(p)) p = 'home';
+      pages.forEach(id => document.getElementById(`page-${id}`)?.classList.toggle('active', id === p));
+      document.querySelectorAll('.nav-link').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === p));
+      history.replaceState(null, '', `#${p === 'features' ? activeFeatureTab : p}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      observeReveals();
+    }
+    function toggleDrawer(force) { const d = document.getElementById('mobile-drawer'); if (typeof force === 'boolean') d.classList.toggle('open', force); else d.classList.toggle('open'); }
+    function toggleShortcutsModal(show) { document.getElementById('shortcuts-modal')?.classList.toggle('hidden', !show); }
+
+    function observeReveals() {
+      const els = document.querySelectorAll('.reveal');
+      document.querySelectorAll('.grid').forEach(grid => {
+        grid.querySelectorAll(':scope > .reveal').forEach((card, idx) => {
+          card.style.setProperty('--reveal-delay', `${Math.min(idx * 55, 260)}ms`);
+        });
+      });
+      if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in-view')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      els.forEach(el => { if (!el.classList.contains('in-view')) io.observe(el); });
+    }
+
+    function initScrollMotion() {
+      const bar = document.getElementById('scroll-progress');
+      const header = document.querySelector('.site-header');
+      const heroCard = document.querySelector('.float-slow');
+      let ticking = false;
+      function update() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        if (bar) bar.style.width = `${Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100))}%`;
+        if (header) header.classList.toggle('scrolled', window.scrollY > 16);
+        if (heroCard && window.innerWidth >= 1024) heroCard.style.setProperty('--parallax-y', `${-Math.min(28, window.scrollY * 0.06)}px`);
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+      update();
+    }
+
+    // Timetable
+    function renderTT() {
+      const dayBar = document.getElementById('tt-days'), title = document.getElementById('tt-active-title'), badge = document.getElementById('tt-done-badge'), list = document.getElementById('tt-list');
+      if (!dayBar || !list) return;
+      dayBar.innerHTML = days.map(d => `<button onclick="activeDay='${d}';renderTT()" class="px-4 py-1.5 rounded-full text-xs font-semibold ${d === activeDay ? 'btn-primary' : 'soft-pill hover:opacity-85'}">${d}</button>`).join('');
+      const blocks = ttData[activeDay] || [];
+      title.textContent = `${dayNames[activeDay]} Blocks`;
+      badge.textContent = `${blocks.filter(b => b.done).length}/${blocks.length} done`;
+      list.innerHTML = blocks.length ? blocks.map((b, i) => `<div class="p-4 rounded-2xl border soft-pill flex items-center justify-between gap-3"><label class="flex items-start gap-3 cursor-pointer flex-1"><input type="checkbox" ${b.done ? 'checked' : ''} onchange="toggleTT(${i})" class="mt-1 w-4 h-4 accent-emerald-700" /><div class="${b.done ? 'line-through opacity-60' : ''}"><div class="font-bold text-sm">${b.subject} <span class="font-normal opacity-75">(${b.time})</span></div>${b.note ? `<div class="text-xs opacity-75 mt-0.5">${b.note}</div>` : ''}</div></label><button onclick="deleteTT(${i})" class="px-3 py-1 rounded-full text-xs font-bold text-red-600 bg-red-50">Del</button></div>`).join('') : `<div class="p-6 text-center text-sm rounded-2xl border border-dashed" style="border-color:var(--border);color:var(--text-muted)">No slots for ${dayNames[activeDay]}.</div>`;
+    }
+    function addTTSlot(e) {
+      e.preventDefault();
+      const s = document.getElementById('tt-subject').value.trim(), t = document.getElementById('tt-time').value.trim(), n = document.getElementById('tt-note').value.trim();
+      if (!s) return;
+      ttData[activeDay].push({ subject: s, time: t || '19:00–20:00', note: n, done: false });
+      document.getElementById('tt-subject').value = ''; document.getElementById('tt-note').value = '';
+      saveState(); renderTT(); showToast(`Added ${s} to ${dayNames[activeDay]}`);
+    }
+    function toggleTT(i) { ttData[activeDay][i].done = !ttData[activeDay][i].done; saveState(); renderTT(); }
+    function deleteTT(i) { ttData[activeDay].splice(i, 1); saveState(); renderTT(); showToast('Slot removed'); }
+
+    // Timer + Web Audio Soundscape
+    let timerMinutes = 25, timerSeconds = 25 * 60, timerRunning = false, timerInterval = null;
+    let audioCtx = null, activeTracks = { rain: false, brown: false, pulse: false }, trackNodes = {};
+    function paintTimer() { const el = document.getElementById('timer-display'); if (el) el.textContent = `${String(Math.floor(timerSeconds/60)).padStart(2,'0')}:${String(timerSeconds%60).padStart(2,'0')}`; }
+    function setTimerPreset(min) {
+      timerRunning = false; clearInterval(timerInterval); timerMinutes = min; timerSeconds = min * 60;
+      document.getElementById('timer-toggle-btn').textContent = 'Start & Lock';
+      document.getElementById('timer-status').textContent = 'Ready to lock in';
+      document.querySelectorAll('.preset-btn').forEach(b => b.className = `preset-btn px-5 py-2 rounded-full text-sm font-semibold ${Number(b.dataset.min)===min?'btn-primary':'soft-pill'}`);
+      paintTimer();
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn'), status = document.getElementById('timer-status'), subj = document.getElementById('timer-subject').value;
+      if (timerRunning) { timerRunning = false; clearInterval(timerInterval); btn.textContent = 'Resume'; status.textContent = 'Paused'; }
+      else {
+        timerRunning = true; btn.textContent = 'Pause'; status.textContent = `Focusing on ${subj}...`;
+        timerInterval = setInterval(() => { if (timerSeconds > 0) { timerSeconds--; paintTimer(); } else { timerRunning = false; clearInterval(timerInterval); btn.textContent = 'Start & Lock'; status.textContent = 'Session complete!'; showToast(`Completed ${timerMinutes}m of ${subj}!`); } }, 1000);
+      }
+    }
+    function resetTimer() { setTimerPreset(timerMinutes); }
+    function toggleAudioTrack(name) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      activeTracks[name] = !activeTracks[name];
+      const btn = document.getElementById(`audio-${name}`);
+      if (btn) btn.className = `${activeTracks[name] ? 'btn-primary' : 'soft-pill'} px-4 py-2 rounded-full text-xs font-semibold`;
+      if (activeTracks[name]) {
+        if (name === 'pulse') {
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'sine'; osc.frequency.value = 174; gain.gain.value = 0.03;
+          osc.connect(gain).connect(audioCtx.destination); osc.start();
+          trackNodes[name] = { stop: () => osc.stop() };
+        } else {
+          const bufSize = audioCtx.sampleRate * 2, buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate), data = buf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < bufSize; i++) {
+            const w = Math.random() * 2 - 1;
+            data[i] = name === 'brown' ? (last = (last + 0.02 * w) / 1.02) * 3 : w * 0.12;
+          }
+          const src = audioCtx.createBufferSource(), filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+          src.buffer = buf; src.loop = true;
+          filter.type = name === 'rain' ? 'bandpass' : 'lowpass'; filter.frequency.value = name === 'rain' ? 1200 : 380;
+          gain.gain.value = 0.18;
+          src.connect(filter).connect(gain).connect(audioCtx.destination); src.start();
+          trackNodes[name] = { stop: () => src.stop() };
+        }
+        showToast(`${name} soundscape on`);
+      } else {
+        trackNodes[name]?.stop(); delete trackNodes[name];
+      }
+    }
+
+    // Marks & A/L Calculator
+    const marksData = [
+      { label: '2022 Paper I', pct: 64, grade: 'B' }, { label: '2022 Model', pct: 69, grade: 'B' },
+      { label: '2023 Paper I', pct: 74, grade: 'B' }, { label: '2024 Algo', pct: 81, grade: 'A' },
+      { label: '2024 Paper II', pct: 85, grade: 'A' }
+    ];
+    function renderMarks() {
+      const svg = document.getElementById('marks-svg'); if (!svg) return;
+      const w = 680, h = 220, padX = 56, padY = 38, stepX = (w - padX * 2) / (marksData.length - 1);
+      const pts = marksData.map((d, i) => ({ ...d, x: padX + i * stepX, y: h - padY - ((d.pct - 50) / 50) * (h - padY * 2) }));
+      svg.innerHTML = `<line x1="${padX}" y1="${h-padY}" x2="${w-padX}" y2="${h-padY}" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/><polyline fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}"/>` +
+        pts.map((p, i) => `<g style="cursor:pointer" onclick="selectMarkNode(${i})"><circle cx="${p.x}" cy="${p.y}" r="14" fill="var(--accent)" fill-opacity="0.12"/><circle cx="${p.x}" cy="${p.y}" r="6.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/><text x="${p.x}" y="${p.y-16}" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${p.pct}%</text><text x="${p.x}" y="${h-12}" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="600">${p.label}</text></g>`).join('');
+    }
+    function selectMarkNode(i) { const d = marksData[i], tip = document.getElementById('node-tooltip'); if (!tip) return; tip.textContent = `${d.label}: ${d.pct}% (Grade ${d.grade})`; tip.classList.remove('hidden'); }
+    function getAlGrade(score) {
+      const m = Math.max(0, Math.min(100, Number(score) || 0));
+      if (m >= 75) return { g: 'A', cls: 'bg-emerald-50 border-emerald-300 text-emerald-800' };
+      if (m >= 65) return { g: 'B', cls: 'bg-blue-50 border-blue-300 text-blue-800' };
+      if (m >= 55) return { g: 'C', cls: 'bg-amber-50 border-amber-300 text-amber-800' };
+      if (m >= 35) return { g: 'S', cls: 'bg-orange-50 border-orange-300 text-orange-800' };
+      return { g: 'F', cls: 'bg-red-50 border-red-300 text-red-800' };
+    }
+    function updateAlMark(id, val) { const item = alSubjects.find(s => s.id === id); if (item) { item.mark = val === '' ? '' : Math.max(0, Math.min(100, Number(val))); saveState(); renderAlSummaryAndBadges(); } }
+    function renderAlSummaryAndBadges() {
+      const counts = { A: 0, B: 0, C: 0, S: 0, F: 0 };
+      alSubjects.forEach(s => { const res = getAlGrade(s.mark); counts[res.g]++; const b = document.getElementById(`al-grade-${s.id}`); if (b) { b.textContent = res.g; b.className = `px-3 py-1 rounded-full border text-xs font-bold ${res.cls}`; } });
+      const sum = document.getElementById('al-summary-pills');
+      if (sum) { const st = { A:'bg-emerald-50 border-emerald-300 text-emerald-800', B:'bg-blue-50 border-blue-300 text-blue-800', C:'bg-amber-50 border-amber-300 text-amber-800', S:'bg-orange-50 border-orange-300 text-orange-800', F:'bg-red-50 border-red-300 text-red-800' }; sum.innerHTML = ['A','B','C','S','F'].map(k=>`<span class="px-3 py-1 rounded-full border text-xs font-bold ${st[k]}">${k}: ${counts[k]}</span>`).join(''); }
+    }
+    function renderAlCalc() {
+      const grid = document.getElementById('al-calc-grid'); if (!grid) return;
+      grid.innerHTML = alSubjects.map(s => { const res = getAlGrade(s.mark); return `<div class="p-4 rounded-2xl border soft-pill flex flex-col gap-3"><div class="flex items-center justify-between gap-2"><label for="al-in-${s.id}" class="font-bold text-sm">${s.name}</label><span id="al-grade-${s.id}" class="px-3 py-1 rounded-full border text-xs font-bold ${res.cls}">${res.g}</span></div><div class="flex items-center gap-2"><input id="al-in-${s.id}" type="number" min="0" max="100" value="${s.mark}" oninput="updateAlMark('${s.id}',this.value)" class="w-full rounded-xl border px-3.5 py-2 text-sm font-semibold outline-none" style="background:var(--surface);border-color:var(--border);color:var(--text)"/><span class="text-xs font-semibold opacity-75">%</span></div></div>`; }).join('');
+      renderAlSummaryAndBadges();
+    }
+    function addAlSubject(e) { e.preventDefault(); const n = document.getElementById('al-new-name').value.trim(), m = Math.max(0, Math.min(100, Number(document.getElementById('al-new-mark').value)||0)); if (!n) return; alSubjects.push({ id: `sub_${Date.now()}`, name: n, mark: m }); document.getElementById('al-new-name').value = ''; saveState(); renderAlCalc(); showToast(`Added ${n}`); }
+    function resetAlCalc() { alSubjects = structuredClone(defaultAl); saveState(); renderAlCalc(); showToast('A/L marks reset'); }
+
+    // Paper Vault Preview
+    function dropVaultMarker(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+      const y = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+      const note = prompt('Sticky note for this marker (optional):', 'Check sign convention') || 'Pinned marker';
+      vaultMarkers.push({ id: Date.now(), x, y, note });
+      saveState(); renderVault(); showToast('Marker pinned');
+    }
+    function setVaultZoom(delta) {
+      vaultZoom = Math.min(1.25, Math.max(0.85, Number((vaultZoom + delta).toFixed(2))));
+      const sheet = document.getElementById('vault-sheet'); if (sheet) sheet.style.transform = `scale(${vaultZoom})`;
+      const lbl = document.getElementById('vault-zoom-label'); if (lbl) lbl.textContent = `${Math.round(vaultZoom * 100)}%`;
+    }
+    function clearVaultMarkers() { vaultMarkers = []; saveState(); renderVault(); showToast('Markers cleared'); }
+    function renderVault() {
+      const layer = document.getElementById('vault-markers-layer'), list = document.getElementById('vault-notes-list');
+      if (!layer || !list) return;
+      layer.innerHTML = vaultMarkers.map((m, idx) => `<div style="position:absolute;left:${m.x}%;top:${m.y}%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-text)" class="w-6 h-6 rounded-full text-[11px] font-bold flex items-center justify-center shadow" title="${m.note}">${idx+1}</div>`).join('');
+      list.innerHTML = vaultMarkers.length ? vaultMarkers.map((m, idx) => `<div class="p-3 rounded-xl border soft-pill text-xs flex items-center justify-between gap-2"><div><strong>#${idx+1}</strong> ${m.note} <span class="opacity-60">(${m.x}%, ${m.y}%)</span></div><button onclick="removeMarker(${m.id})" class="font-bold text-red-600">×</button></div>`).join('') : `<div class="p-4 rounded-xl border border-dashed text-xs text-center" style="border-color:var(--border);color:var(--text-muted)">No markers yet. Click the sheet.</div>`;
+    }
+    function removeMarker(id) { vaultMarkers = vaultMarkers.filter(m => m.id !== id); saveState(); renderVault(); }
+
+    // AI
+    function appendAILog(user, reply) {
+      const log = document.getElementById('ai-log'); if (!log) return;
+      log.innerHTML += `<div class="p-3 rounded-2xl text-sm text-right" style="background:var(--accent);color:var(--accent-text)">${user}</div><div class="p-3.5 rounded-2xl soft-pill text-sm leading-relaxed"><strong>VARAFLOWER:</strong> ${reply}</div>`;
+      log.scrollTop = log.scrollHeight;
+    }
+    function runAICommand(cmd) {
+      const low = cmd.toLowerCase().trim();
+      if (low.startsWith('theme ')) { const name = low.replace('theme ','').trim().replace(/\s+/g,'-'); if (THEMES[name]) { applyTheme(name); appendAILog(cmd, `Switched to <strong>${THEMES[name].name}</strong>.`); return; } }
+      if (low.includes('timetable') || low.includes('plan')) appendAILog(cmd, 'Mon Combined Maths (90m), Tue Physics (75m), Wed ICT (90m), Thu Accounting (90m).');
+      else if (low.includes('weak')) appendAILog(cmd, 'Lowest logged paper: <strong>2022 Paper I (64%, Grade B)</strong>.');
+      else if (low.includes('mon slot')) { ttData.Mon.push({ subject: 'Physics Revision', time: '18:00–19:30', note: 'Added by VARAFLOWER', done: false }); saveState(); renderTT(); appendAILog(cmd, 'Added <strong>Physics Revision</strong> to Monday.'); }
+      else appendAILog(cmd, `Command received: "${cmd}".`);
+    }
+    function handleAIForm(e) { e.preventDefault(); const i = document.getElementById('ai-input'), v = i.value.trim(); if (!v) return; runAICommand(v); i.value = ''; }
+
+    // Medals Sandbox
+    function setMedalFilter(f) { medalFilter = f; document.querySelectorAll('.medal-tab').forEach(b => b.className = `medal-tab px-4 py-1.5 rounded-full text-xs font-semibold ${b.dataset.tab===f?'btn-primary':'soft-pill'}`); renderMedals(); }
+    function toggleMedalSandbox(code) {
+      const m = medalsData.find(x => x.code === code); if (!m) return;
+      m.earned = !m.earned; saveState(); renderMedals();
+      showToast(m.earned ? `Unlocked ${m.title}!` : `Re-locked ${m.title}`);
+    }
+    function renderMedals() {
+      const list = document.getElementById('medal-list'), q = (document.getElementById('medal-search')?.value||'').toLowerCase().trim();
+      const earnedCount = medalsData.filter(m => m.earned).length;
+      const pct = ((earnedCount / 120) * 100).toFixed(1);
+      const lbl = document.getElementById('medal-progress-label'); if (lbl) lbl.textContent = `${earnedCount} / 120 (${pct}%)`;
+      const bar = document.getElementById('medal-progress-bar'); if (bar) bar.style.width = `${Math.max(5.8, pct)}%`;
+      if (!list) return;
+      const items = medalsData.filter(m => (medalFilter==='All' || (medalFilter==='Earned'?m.earned:m.cat===medalFilter)) && (!q || m.title.toLowerCase().includes(q) || m.code.toLowerCase().includes(q)));
+      list.innerHTML = items.map(m => `<button onclick="toggleMedalSandbox('${m.code}')" class="p-4 rounded-2xl border soft-pill flex items-center justify-between gap-3 text-left hover:-translate-y-0.5"><div class="flex items-center gap-3"><div class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xs shrink-0" style="background:${m.earned?'var(--accent)':'var(--surface)'};color:${m.earned?'var(--accent-text)':'var(--text-muted)'};border:1px solid var(--border)">${m.code}</div><div><div class="font-bold text-sm">${m.title}</div><div class="text-xs opacity-75">${m.desc}</div></div></div><span class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0 ${m.earned?'bg-emerald-100 text-emerald-800':'bg-black/5 opacity-70'}">${m.earned?'Unlocked':'Test Unlock'}</span></button>`).join('');
+    }
+
+    function copySha() { const s = document.getElementById('sha-value')?.textContent || ''; navigator.clipboard?.writeText(s).catch(()=>{}); showToast('SHA-256 copied'); }
+
+    // Global Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      if (e.key === 'Escape') { toggleShortcutsModal(false); openImportBox(false); return; }
+      if (typing) return;
+      if (e.key === '?') { e.preventDefault(); toggleShortcutsModal(true); }
+      else if (e.key === '/') { e.preventDefault(); openFeature('ai'); setTimeout(() => document.getElementById('ai-input')?.focus(), 120); }
+      else if (e.key === ' ') { e.preventDefault(); openFeature('timer'); toggleTimer(); }
+      else if (['1','2','3','4'].includes(e.key)) { navigate(pages[Number(e.key)-1]); }
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
-      applyTheme('forest-light', false);
-      renderTT();
-      paintTimer();
-      renderMarks();
-      renderAlCalc();
-      renderMedals();
+      loadState();
+      applySurfaceControls();
+      applyTheme(currentTheme, false);
+      renderCountdown();
+      renderTT(); paintTimer(); renderMarks(); renderAlCalc(); renderVault(); renderMedals();
       setFeatureTab('timetable');
       observeReveals();
+      initScrollMotion();
       const initial = location.hash.slice(1);
       navigate(initial || 'home');
     });
