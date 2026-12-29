@@ -235,6 +235,7 @@
         <button data-nav="ai" onclick="navigate('ai')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">VARAFLOWER</button>
         <button data-nav="medals" onclick="navigate('medals')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Medals</button>
         <button data-nav="themes" onclick="navigate('themes')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Themes</button>
+        <button data-nav="chromebook" onclick="navigate('chromebook')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Chromebook</button>
         <button data-nav="creator" onclick="navigate('creator')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Creator</button>
       </nav>
 
@@ -266,6 +267,7 @@
         <button data-nav="ai" onclick="navigate('ai'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">VARAFLOWER AI</button>
         <button data-nav="medals" onclick="navigate('medals'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">120 Study Medals</button>
         <button data-nav="themes" onclick="navigate('themes'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">Themes (12)</button>
+        <button data-nav="chromebook" onclick="navigate('chromebook'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">Chromebook Version</button>
         <button data-nav="creator" onclick="navigate('creator'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">Meet the Creator</button>
         <button data-nav="downloads" onclick="navigate('downloads'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left mt-1" style="background: var(--surface-soft); color: var(--text)">Downloads (PC &amp; Mobile)</button>
       </div>
@@ -451,6 +453,74 @@
           </button>
         </div>
         <div id="theme-teaser-bar" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Meet the Creator (Home Page Footer Section) -->
+      <div class="space-y-8 pt-6 reveal">
+        <div class="max-w-2xl space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Behind the Craft</span>
+          <h2 class="font-editorial font-bold section-title">Meet the Creator</h2>
+          <p style="color: var(--text-muted)">Under his works of <strong style="color: var(--text)">Zen Design Co. 2026 Portfolio</strong>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-5">
+            <div class="surface-card p-3 sm:p-4 overflow-hidden">
+              <div class="relative rounded-[22px] overflow-hidden aspect-[4/5]" style="background: var(--accent)">
+                <img
+                  src="WhatsApp Image 2026-11-05 at 11.17.27.jpeg"
+                  onerror="this.src='https://placehold.co/800x1000/173A2E/FFFFFF?text=Savin+Kithnula+Panapitiya'"
+                  alt="Savin Kithnula Panapitiya — Creator of Zencutry"
+                  class="w-full h-full object-cover object-center transition duration-700 hover:scale-[1.03]"
+                />
+                <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-2xl backdrop-blur-md text-white text-xs font-semibold flex items-center justify-between" style="background: rgba(14, 23, 19, 0.72)">
+                  <span>Savin Kithnula Panapitiya</span>
+                  <span class="opacity-80">Zen Design Co.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="surface-card p-7 sm:p-10 space-y-6">
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">
+                  <span class="w-2 h-2 rounded-full" style="background: var(--accent)"></span>
+                  <span>2027 A/L Candidate &bull; Sri Lanka</span>
+                </div>
+                <h3 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">Savin Kithnula Panapitiya</h3>
+                <p class="text-sm font-semibold" style="color: var(--accent)">Creator of Zencutry &bull; Zen Design Co. 2026 Portfolio</p>
+              </div>
+
+              <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted)">
+                Built from a real student's need for a calmer, distraction-free study sanctuary. As a <strong>2027 A/L candidate</strong> juggling past papers, weekly timetables, and deep focus sessions, I designed, branded, and shipped Zencutry so students don't have to settle for cluttered apps.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="p-4 rounded-2xl border soft-pill space-y-1">
+                  <div class="font-bold text-sm">Graphic &amp; Brand Design</div>
+                  <div class="text-xs opacity-80">Crafting minimal, high-taste visual identities and interfaces under Zen Design Co.</div>
+                </div>
+                <div class="p-4 rounded-2xl border soft-pill space-y-1">
+                  <div class="font-bold text-sm">Product Builder &amp; Editor</div>
+                  <div class="text-xs opacity-80">Turning real A/L study workflows into fast, polished cross-platform software.</div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t flex flex-wrap items-center gap-3" style="border-color: var(--border)">
+                <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
+                  PC Repo (Zenn) &nearr;
+                </a>
+                <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-85">
+                  Mobile Repo (Zenn-Mobile) &nearr;
+                </a>
+                <button onclick="navigate('creator')" class="px-3 py-2 text-xs sm:text-sm font-semibold underline underline-offset-4" style="color: var(--text-muted)">
+                  Open full creator page &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -702,7 +772,87 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 8: MEET THE CREATOR ==================== -->
+    <!-- ==================== PAGE 8: CHROMEBOOK VERSION ==================== -->
+    <section id="page-chromebook" class="page-view max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-10">
+      <div class="max-w-2xl space-y-3">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">ChromeOS &bull; No Play Store Needed</span>
+        <h1 class="font-editorial font-bold section-title">Zencutry for Chromebook</h1>
+        <p style="color: var(--text-muted)">Run Zencutry right on your Chromebook using the mobile release—no Google Play Store listing required.</p>
+      </div>
+
+      <!-- Download Card -->
+      <div class="surface-card p-7 sm:p-10 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center soft-pill text-2xl shrink-0">💻</div>
+            <div>
+              <h2 class="font-editorial text-2xl font-bold">Zenn Mobile (Chromebook Build)</h2>
+              <p class="text-sm" style="color: var(--text-muted)">Download the Android APK directly from the official GitHub repository and install via ADB on ChromeOS.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="btn-primary px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+            <span>Download Zenn Mobile (GitHub)</span>
+            <span>&nearr;</span>
+          </a>
+          <a href="#chromebook-guide" onclick="document.getElementById('chromebook-guide').scrollIntoView({behavior:'smooth'}); return false;" class="soft-pill px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:opacity-85">
+            <span>How to download on Chromebook</span>
+            <span>&darr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Step-by-step Chromebook Sideload Guide -->
+      <div id="chromebook-guide" class="surface-card p-7 sm:p-10 space-y-6">
+        <div class="space-y-1.5">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Quick Guide</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold">How to Download &amp; Install on Chromebook</h2>
+          <p class="text-sm" style="color: var(--text-muted)">Follow these steps to install the Zenn Mobile APK on your Chromebook without using the Google Play Store.</p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl border soft-pill flex items-start gap-4">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--accent); color: var(--accent-text)">1</div>
+            <div class="space-y-1">
+              <div class="font-bold text-sm">Get the APK from GitHub</div>
+              <p class="text-xs sm:text-sm opacity-85">Open the <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Zenn-Mobile GitHub repo</a> and download the latest <strong>.apk</strong> file (or copy it from a pendrive).</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border soft-pill flex items-start gap-4">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--accent); color: var(--accent-text)">2</div>
+            <div class="space-y-1">
+              <div class="font-bold text-sm">Move the APK into Linux files</div>
+              <p class="text-xs sm:text-sm opacity-85">Open the <strong>Files</strong> app on your Chromebook and drag the <code>.apk</code> file into the <strong>Linux files</strong> folder so the Terminal can access it.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border soft-pill flex items-start gap-4">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--accent); color: var(--accent-text)">3</div>
+            <div class="space-y-1">
+              <div class="font-bold text-sm">Enable Linux &amp; ADB Debugging</div>
+              <p class="text-xs sm:text-sm opacity-85">In Chromebook <strong>Settings &rarr; Developers</strong>, turn on the <strong>Linux development environment</strong>, then open <strong>Linux &rarr; Develop Android apps</strong> and toggle <strong>Enable ADB debugging</strong> (your Chromebook will restart).</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border soft-pill flex items-start gap-4">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--accent); color: var(--accent-text)">4</div>
+            <div class="space-y-2 w-full">
+              <div class="font-bold text-sm">Install via Terminal</div>
+              <p class="text-xs sm:text-sm opacity-85">Open the <strong>Terminal</strong> app and run these commands (replace <code>zenn.apk</code> with your exact filename):</p>
+              <pre class="p-3.5 rounded-xl text-xs overflow-x-auto font-mono" style="background: var(--bg); border: 1px solid var(--border); color: var(--text)">sudo apt update && sudo apt install -y adb
+adb connect arc
+adb install zenn.apk</pre>
+              <p class="text-xs opacity-75">Tap <strong>Allow</strong> if ChromeOS asks to authorize ADB debugging. Once it prints <strong>Success</strong>, Zencutry will appear in your Chromebook app launcher.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 9: MEET THE CREATOR ==================== -->
     <section id="page-creator" class="page-view max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-12">
       <div class="max-w-2xl space-y-3">
         <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Behind the Craft</span>
@@ -716,7 +866,7 @@
           <div class="surface-card p-3 sm:p-4 overflow-hidden">
             <div class="relative rounded-[22px] overflow-hidden aspect-[4/5]" style="background: var(--accent)">
               <img
-                src="savin.jpeg"
+                src="WhatsApp Image 2026-11-05 at 11.17.27.jpeg"
                 onerror="this.src='https://placehold.co/800x1000/173A2E/FFFFFF?text=Savin+Kithnula+Panapitiya'"
                 alt="Savin Kithnula Panapitiya — Creator of Zencutry"
                 class="w-full h-full object-cover object-center transition duration-700 hover:scale-[1.03]"
@@ -769,7 +919,7 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 9: DOWNLOADS ==================== -->
+    <!-- ==================== PAGE 10: DOWNLOADS ==================== -->
     <section id="page-downloads" class="page-view max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-10">
       <div class="max-w-2xl space-y-3">
         <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Official GitHub Releases</span>
@@ -827,6 +977,7 @@
       </div>
       <div class="flex flex-wrap justify-center gap-4 font-medium">
         <button onclick="navigate('themes')" class="hover:underline">Themes</button>
+        <button onclick="navigate('chromebook')" class="hover:underline">Chromebook</button>
         <button onclick="navigate('creator')" class="hover:underline">Meet the Creator</button>
         <button onclick="navigate('downloads')" class="hover:underline">Downloads</button>
         <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="hover:underline">PC GitHub</a>
@@ -923,7 +1074,7 @@
     }
 
     // ================= SPA ROUTING & DRAWER =================
-    const pages = ['home', 'timetable', 'timer', 'papers', 'ai', 'medals', 'themes', 'creator', 'downloads'];
+    const pages = ['home', 'timetable', 'timer', 'papers', 'ai', 'medals', 'themes', 'chromebook', 'creator', 'downloads'];
     function navigate(p) {
       if (!pages.includes(p)) p = 'home';
       pages.forEach(id => {
