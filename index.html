@@ -14,9 +14,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    /* ============================================
-       THEME DESIGN TOKENS (12 Official Themes)
-    ============================================ */
     :root {
       --bg: #F3F7F4;
       --surface: #FFFFFF;
@@ -31,9 +28,7 @@
       --radius-card: 26px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -45,11 +40,8 @@
       overflow-x: hidden;
     }
 
-    .font-editorial {
-      font-family: 'Fraunces', Georgia, serif;
-    }
+    .font-editorial { font-family: 'Fraunces', Georgia, serif; }
 
-    /* Ambient Hero Backdrop */
     .ambient-bg {
       background:
         radial-gradient(ellipse 80% 50% at 20% 0%, rgba(38, 89, 71, 0.08), transparent 65%),
@@ -57,7 +49,6 @@
         var(--bg);
     }
 
-    /* Reusable Surface Card */
     .surface-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -80,12 +71,8 @@
       box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.28);
       transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.3s ease;
     }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      opacity: 0.94;
-    }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.94; }
 
-    /* Sticky Navbar */
     .site-header {
       background: color-mix(in srgb, var(--bg) 82%, transparent);
       backdrop-filter: blur(14px);
@@ -93,87 +80,40 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-link {
-      color: var(--text-muted);
-      transition: all 0.2s ease;
-    }
-    .nav-link:hover {
-      color: var(--text);
-      background: var(--surface-soft);
-    }
-    .nav-link.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      font-weight: 600;
-    }
+    .nav-link { color: var(--text-muted); transition: all 0.2s ease; }
+    .nav-link:hover { color: var(--text); background: var(--surface-soft); }
+    .nav-link.active { background: var(--accent); color: var(--accent-text); font-weight: 600; }
 
-    /* Page View Transitions */
-    .page-view {
-      display: none;
-      opacity: 0;
-      transform: translateY(14px);
-    }
+    .page-view { display: none; opacity: 0; transform: translateY(14px); }
     .page-view.active {
       display: block;
       animation: pageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes pageEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Scroll Reveal Animations */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .reveal.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.in-view { opacity: 1; transform: translateY(0); }
 
-    /* Floating Mockup Animation */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-10px); }
     }
-    .float-slow {
-      animation: floatSlow 6s ease-in-out infinite;
-    }
+    .float-slow { animation: floatSlow 6s ease-in-out infinite; }
 
-    /* Responsive Fluid Typography */
-    .hero-title {
-      font-size: clamp(2.4rem, 5.2vw, 4.35rem);
-      line-height: 1.06;
-      letter-spacing: -0.025em;
-    }
-    .section-title {
-      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-    }
+    .hero-title { font-size: clamp(2.4rem, 5.2vw, 4.35rem); line-height: 1.06; letter-spacing: -0.025em; }
+    .section-title { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.12; letter-spacing: -0.02em; }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: 999px;
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
 
-    /* Toast Notification */
     #toast {
       position: fixed;
       bottom: 24px;
@@ -192,20 +132,10 @@
       z-index: 999;
       white-space: nowrap;
     }
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Mobile Drawer */
-    #mobile-drawer {
-      display: none;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-    #mobile-drawer.open {
-      display: block;
-    }
+    #mobile-drawer { display: none; background: var(--surface); border-bottom: 1px solid var(--border); }
+    #mobile-drawer.open { display: block; }
   </style>
 </head>
 <body class="ambient-bg min-h-screen flex flex-col">
@@ -215,7 +145,6 @@
   ============================================ -->
   <header class="site-header sticky top-0 z-50 w-full">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-4">
-      <!-- Brand Logo -->
       <button onclick="navigate('home')" class="flex items-center gap-3 text-left shrink-0 group">
         <div class="w-9 h-9 rounded-xl flex items-center justify-center font-editorial font-bold text-lg shadow-sm transition group-hover:scale-105" style="background: var(--accent); color: var(--accent-text)">
           Z
@@ -226,27 +155,26 @@
         </div>
       </button>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-1 p-1 rounded-full border" style="background: var(--surface); border-color: var(--border)">
-        <button data-nav="home" onclick="navigate('home')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Overview</button>
-        <button data-nav="timetable" onclick="navigate('timetable')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Timetable</button>
-        <button data-nav="timer" onclick="navigate('timer')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Focus Timer</button>
-        <button data-nav="papers" onclick="navigate('papers')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Paper Stats</button>
-        <button data-nav="ai" onclick="navigate('ai')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">VARAFLOWER</button>
-        <button data-nav="medals" onclick="navigate('medals')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Medals</button>
-        <button data-nav="themes" onclick="navigate('themes')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Themes</button>
-        <button data-nav="chromebook" onclick="navigate('chromebook')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Chromebook</button>
-        <button data-nav="creator" onclick="navigate('creator')" class="nav-link px-3.5 py-1.5 rounded-full text-sm font-medium">Creator</button>
+      <!-- Desktop Central Navigation (includes Downloads) -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 p-1 rounded-full border" style="background: var(--surface); border-color: var(--border)">
+        <button data-nav="home" onclick="navigate('home')" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium">Overview</button>
+        <button data-nav="timetable" onclick="navigate('timetable')" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium">Timetable</button>
+        <button data-nav="timer" onclick="navigate('timer')" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium">Focus Timer</button>
+        <button data-nav="papers" onclick="navigate('papers')" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium">Paper Stats</button>
+        <button data-nav="ai" onclick="navigate('ai')" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium">VARAFLOWER</button>
+        <button data-nav="medals" onclick="navigate('medals')" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium">Medals</button>
+        <button data-nav="themes" onclick="navigate('themes')" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium">Themes</button>
+        <button data-nav="creator" onclick="navigate('creator')" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium">Creator</button>
+        <button data-nav="downloads" onclick="navigate('downloads')" class="nav-link px-3 py-1.5 rounded-full text-sm font-medium">Downloads</button>
       </nav>
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2 shrink-0">
         <button onclick="navigate('downloads')" class="hidden sm:inline-flex btn-primary px-4 py-2 rounded-full text-xs sm:text-sm font-semibold items-center gap-2">
-          <span>Download</span>
+          <span>All Downloads</span>
           <span>&darr;</span>
         </button>
 
-        <!-- Mobile Menu Button -->
         <button onclick="toggleDrawer()" aria-label="Toggle Menu" class="lg:hidden w-10 h-10 rounded-xl soft-pill flex items-center justify-center">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -267,9 +195,8 @@
         <button data-nav="ai" onclick="navigate('ai'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">VARAFLOWER AI</button>
         <button data-nav="medals" onclick="navigate('medals'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">120 Study Medals</button>
         <button data-nav="themes" onclick="navigate('themes'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">Themes (12)</button>
-        <button data-nav="chromebook" onclick="navigate('chromebook'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">Chromebook Version</button>
         <button data-nav="creator" onclick="navigate('creator'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-medium text-left">Meet the Creator</button>
-        <button data-nav="downloads" onclick="navigate('downloads'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left mt-1" style="background: var(--surface-soft); color: var(--text)">Downloads (PC &amp; Mobile)</button>
+        <button data-nav="downloads" onclick="navigate('downloads'); toggleDrawer(false)" class="nav-link px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left mt-1" style="background: var(--surface-soft); color: var(--text)">Downloads (PC, Mobile, Chromebook &amp; iOS)</button>
       </div>
     </div>
   </header>
@@ -281,12 +208,11 @@
 
     <!-- ==================== PAGE 1: HOME / OVERVIEW ==================== -->
     <section id="page-home" class="page-view active max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-20 space-y-20">
-      <!-- Hero Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-7 space-y-7 reveal in-view">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">
             <span class="w-2 h-2 rounded-full" style="background: var(--accent)"></span>
-            <span>Zencutry v1.3.2 &bull; Now on PC &amp; Mobile</span>
+            <span>Zencutry v1.3.2 &bull; PC, Mobile &amp; Chromebook</span>
           </div>
 
           <h1 class="font-editorial font-bold hero-title">
@@ -298,20 +224,23 @@
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+            <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
               <span>Download PC</span>
               <span>&nearr;</span>
             </a>
-            <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="soft-pill px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:opacity-85">
+            <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:opacity-85">
               <span>Download Mobile</span>
               <span>&nearr;</span>
             </a>
+            <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:opacity-85">
+              <span>Download Chromebook</span>
+              <span>&nearr;</span>
+            </a>
             <button onclick="navigate('downloads')" class="px-4 py-3 text-sm font-semibold underline underline-offset-4" style="color: var(--text-muted)">
-              Release details &amp; iOS notice
+              All links &amp; iOS notice
             </button>
           </div>
 
-          <!-- Quick Stats Row -->
           <div class="grid grid-cols-3 gap-4 max-w-md pt-4 border-t" style="border-color: var(--border)">
             <div>
               <div class="font-editorial font-bold text-2xl sm:text-3xl">12</div>
@@ -331,13 +260,12 @@
         <!-- Floating Device Preview Mockup -->
         <div class="lg:col-span-5 flex justify-center reveal in-view">
           <div class="w-full max-w-[360px] surface-card p-5 space-y-4 float-slow">
-            <!-- Mockup Topbar -->
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-lg flex items-center justify-center font-editorial font-bold text-sm" style="background: var(--accent); color: var(--accent-text)">Z</div>
                 <div class="leading-tight">
                   <div class="text-xs font-bold">Zencutry</div>
-                  <div class="text-[10px]" style="color: var(--text-muted)">v1.3.2</div>
+                  <div class="text-[10px]" style="color: var(--text-muted)">v1.3.2 patch 2</div>
                 </div>
               </div>
               <div class="px-3 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1.5" style="background: var(--accent); color: var(--accent-text)">
@@ -346,7 +274,6 @@
               </div>
             </div>
 
-            <!-- Mockup Hero Card -->
             <div class="rounded-2xl p-5 space-y-3" style="background: var(--accent); color: var(--accent-text)">
               <div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/15">
                 Study &amp; Studio Sanctuary
@@ -359,7 +286,6 @@
               </div>
             </div>
 
-            <!-- Mockup Mini Metrics -->
             <div class="grid grid-cols-2 gap-3">
               <div class="p-3.5 rounded-2xl soft-pill">
                 <div class="text-[10px] uppercase font-bold tracking-wider opacity-70">Papers Done</div>
@@ -371,7 +297,6 @@
               </div>
             </div>
 
-            <!-- Mockup Mini Marks Trajectory Bar -->
             <div class="p-3.5 rounded-2xl border space-y-2" style="border-color: var(--border)">
               <div class="flex items-center justify-between text-xs font-bold">
                 <span>Marks Trajectory</span>
@@ -441,6 +366,25 @@
         </div>
       </div>
 
+      <!-- Meet the Creator Strip on Overview (uses savin.jpeg) -->
+      <div class="surface-card p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 reveal">
+        <img
+          src="./savin.jpeg"
+          onerror="this.src='https://placehold.co/320x320/173A2E/FFFFFF?text=savin.jpeg'"
+          alt="Savin Kithnula Panapitiya"
+          class="w-24 h-24 rounded-2xl object-cover object-top shrink-0 border"
+          style="border-color: var(--border)"
+        />
+        <div class="space-y-1.5 text-center md:text-left flex-1">
+          <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Meet the Creator</div>
+          <h3 class="font-editorial text-2xl font-bold">Savin Kithnula Panapitiya</h3>
+          <p class="text-sm" style="color: var(--text-muted)">2027 A/L Candidate &bull; Zen Design Co. 2026 Portfolio. Designed, branded, and shipped Zencutry.</p>
+        </div>
+        <button onclick="navigate('creator')" class="btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold shrink-0">
+          Open Creator Page &rarr;
+        </button>
+      </div>
+
       <!-- Interactive 12-Theme Teaser Bar -->
       <div class="surface-card p-6 sm:p-8 space-y-5 reveal">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -454,74 +398,6 @@
         </div>
         <div id="theme-teaser-bar" class="flex flex-wrap gap-2"></div>
       </div>
-
-      <!-- Meet the Creator (Home Page Footer Section) -->
-      <div class="space-y-8 pt-6 reveal">
-        <div class="max-w-2xl space-y-2">
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Behind the Craft</span>
-          <h2 class="font-editorial font-bold section-title">Meet the Creator</h2>
-          <p style="color: var(--text-muted)">Under his works of <strong style="color: var(--text)">Zen Design Co. 2026 Portfolio</strong>.</p>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div class="lg:col-span-5">
-            <div class="surface-card p-3 sm:p-4 overflow-hidden">
-              <div class="relative rounded-[22px] overflow-hidden aspect-[4/5]" style="background: var(--accent)">
-                <img
-                  src="savin.jpeg"
-                  onerror="this.src='https://placehold.co/800x1000/173A2E/FFFFFF?text=Savin+Kithnula+Panapitiya'"
-                  alt="Savin Kithnula Panapitiya — Creator of Zencutry"
-                  class="w-full h-full object-cover object-center transition duration-700 hover:scale-[1.03]"
-                />
-                <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-2xl backdrop-blur-md text-white text-xs font-semibold flex items-center justify-between" style="background: rgba(14, 23, 19, 0.72)">
-                  <span>Savin Kithnula Panapitiya</span>
-                  <span class="opacity-80">Zen Design Co.</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7">
-            <div class="surface-card p-7 sm:p-10 space-y-6">
-              <div class="space-y-2">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">
-                  <span class="w-2 h-2 rounded-full" style="background: var(--accent)"></span>
-                  <span>2027 A/L Candidate &bull; Sri Lanka</span>
-                </div>
-                <h3 class="font-editorial text-3xl sm:text-4xl font-bold leading-tight">Savin Kithnula Panapitiya</h3>
-                <p class="text-sm font-semibold" style="color: var(--accent)">Creator of Zencutry &bull; Zen Design Co. 2026 Portfolio</p>
-              </div>
-
-              <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-muted)">
-                Built from a real student's need for a calmer, distraction-free study sanctuary. As a <strong>2027 A/L candidate</strong> juggling past papers, weekly timetables, and deep focus sessions, I designed, branded, and shipped Zencutry so students don't have to settle for cluttered apps.
-              </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div class="p-4 rounded-2xl border soft-pill space-y-1">
-                  <div class="font-bold text-sm">Graphic &amp; Brand Design</div>
-                  <div class="text-xs opacity-80">Crafting minimal, high-taste visual identities and interfaces under Zen Design Co.</div>
-                </div>
-                <div class="p-4 rounded-2xl border soft-pill space-y-1">
-                  <div class="font-bold text-sm">Product Builder &amp; Editor</div>
-                  <div class="text-xs opacity-80">Turning real A/L study workflows into fast, polished cross-platform software.</div>
-                </div>
-              </div>
-
-              <div class="pt-4 border-t flex flex-wrap items-center gap-3" style="border-color: var(--border)">
-                <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold">
-                  PC Repo (Zenn) &nearr;
-                </a>
-                <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="soft-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold hover:opacity-85">
-                  Mobile Repo (Zenn-Mobile) &nearr;
-                </a>
-                <button onclick="navigate('creator')" class="px-3 py-2 text-xs sm:text-sm font-semibold underline underline-offset-4" style="color: var(--text-muted)">
-                  Open full creator page &rarr;
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- ==================== PAGE 2: TIMETABLE ==================== -->
@@ -533,18 +409,13 @@
       </div>
 
       <div class="surface-card p-6 sm:p-8 space-y-6">
-        <!-- Day Selector Pills -->
         <div id="tt-days" class="flex flex-wrap gap-2"></div>
-
-        <!-- Add Slot Form -->
         <form onsubmit="addTTSlot(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2">
           <input id="tt-subject" type="text" placeholder="Subject (e.g. Physics)" required class="sm:col-span-4 rounded-xl border px-4 py-2.5 text-sm font-medium outline-none" style="background: var(--bg); border-color: var(--border); color: var(--text)" />
           <input id="tt-time" type="text" placeholder="Time (e.g. 19:00–20:15)" value="19:00–20:15" required class="sm:col-span-3 rounded-xl border px-4 py-2.5 text-sm font-medium outline-none" style="background: var(--bg); border-color: var(--border); color: var(--text)" />
           <input id="tt-note" type="text" placeholder="Optional note..." class="sm:col-span-3 rounded-xl border px-4 py-2.5 text-sm font-medium outline-none" style="background: var(--bg); border-color: var(--border); color: var(--text)" />
           <button type="submit" class="sm:col-span-2 btn-primary rounded-xl px-4 py-2.5 text-sm font-semibold">+ Add</button>
         </form>
-
-        <!-- Day Blocks List -->
         <div class="pt-4 border-t space-y-3" style="border-color: var(--border)">
           <div class="flex items-center justify-between">
             <h2 id="tt-active-title" class="font-editorial text-xl font-bold">Tuesday Blocks</h2>
@@ -564,14 +435,12 @@
       </div>
 
       <div class="surface-card p-8 sm:p-12 text-center space-y-8">
-        <!-- Preset Buttons -->
         <div class="flex justify-center gap-2">
           <button onclick="setTimerPreset(15)" class="preset-btn soft-pill px-5 py-2 rounded-full text-sm font-semibold" data-min="15">15m</button>
           <button onclick="setTimerPreset(25)" class="preset-btn btn-primary px-5 py-2 rounded-full text-sm font-semibold" data-min="25">25m</button>
           <button onclick="setTimerPreset(50)" class="preset-btn soft-pill px-5 py-2 rounded-full text-sm font-semibold" data-min="50">50m</button>
         </div>
 
-        <!-- Subject Selector -->
         <div class="max-w-xs mx-auto">
           <select id="timer-subject" class="w-full rounded-xl border px-4 py-2.5 text-sm font-semibold outline-none" style="background: var(--bg); border-color: var(--border); color: var(--text)">
             <option>Physics</option>
@@ -582,13 +451,11 @@
           </select>
         </div>
 
-        <!-- Clock Readout -->
         <div class="space-y-2">
           <div id="timer-display" class="font-editorial font-bold tabular-nums tracking-tight" style="font-size: clamp(3.5rem, 11vw, 6.2rem); line-height: 1">25:00</div>
           <div id="timer-status" class="text-xs font-bold uppercase tracking-widest" style="color: var(--text-muted)">Ready to lock in</div>
         </div>
 
-        <!-- Controls -->
         <div class="flex flex-wrap justify-center gap-3">
           <button id="timer-toggle-btn" onclick="toggleTimer()" class="btn-primary px-8 py-3.5 rounded-full text-sm font-semibold min-w-[160px]">Start &amp; Lock</button>
           <button onclick="resetTimer()" class="soft-pill px-6 py-3.5 rounded-full text-sm font-semibold hover:opacity-85">Reset</button>
@@ -604,7 +471,6 @@
         <p style="color: var(--text-muted)">Track your past paper trajectory and use the built-in Sri Lankan G.C.E. A/L automatic grading calculator.</p>
       </div>
 
-      <!-- (a) Marks Trajectory SVG Chart + (b) Past Paper Log -->
       <div class="surface-card p-6 sm:p-10 space-y-8">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -614,50 +480,31 @@
           <div id="node-tooltip" class="hidden px-4 py-2 rounded-full text-xs font-bold soft-pill"></div>
         </div>
 
-        <!-- Responsive SVG Line Chart -->
         <div class="w-full overflow-x-auto">
           <svg id="marks-svg" viewBox="0 0 680 220" class="w-full min-w-[460px] h-auto"></svg>
         </div>
 
-        <!-- Past Paper Log Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-4 border-t" style="border-color: var(--border)">
-          <div class="p-3.5 rounded-2xl border soft-pill">
-            <div class="font-bold text-sm">2024 Paper II</div>
-            <div class="text-xs opacity-80">85% &bull; Grade A</div>
-          </div>
-          <div class="p-3.5 rounded-2xl border soft-pill">
-            <div class="font-bold text-sm">2024 Algo</div>
-            <div class="text-xs opacity-80">81% &bull; Grade A</div>
-          </div>
-          <div class="p-3.5 rounded-2xl border soft-pill">
-            <div class="font-bold text-sm">2023 Paper I</div>
-            <div class="text-xs opacity-80">74% &bull; Grade B</div>
-          </div>
-          <div class="p-3.5 rounded-2xl border soft-pill">
-            <div class="font-bold text-sm">2022 Model</div>
-            <div class="text-xs opacity-80">69% &bull; Grade B</div>
-          </div>
-          <div class="p-3.5 rounded-2xl border soft-pill">
-            <div class="font-bold text-sm">2022 Paper I</div>
-            <div class="text-xs opacity-80">64% &bull; Grade B</div>
-          </div>
+          <div class="p-3.5 rounded-2xl border soft-pill"><div class="font-bold text-sm">2024 Paper II</div><div class="text-xs opacity-80">85% &bull; Grade A</div></div>
+          <div class="p-3.5 rounded-2xl border soft-pill"><div class="font-bold text-sm">2024 Algo</div><div class="text-xs opacity-80">81% &bull; Grade A</div></div>
+          <div class="p-3.5 rounded-2xl border soft-pill"><div class="font-bold text-sm">2023 Paper I</div><div class="text-xs opacity-80">74% &bull; Grade B</div></div>
+          <div class="p-3.5 rounded-2xl border soft-pill"><div class="font-bold text-sm">2022 Model</div><div class="text-xs opacity-80">69% &bull; Grade B</div></div>
+          <div class="p-3.5 rounded-2xl border soft-pill"><div class="font-bold text-sm">2022 Paper I</div><div class="text-xs opacity-80">64% &bull; Grade B</div></div>
         </div>
       </div>
 
-      <!-- (c) Automatic A/L Grading System Calculator -->
       <div class="surface-card p-6 sm:p-10 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div class="space-y-2 max-w-2xl">
             <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Built for A/L Students</span>
             <h2 class="font-editorial text-2xl sm:text-3xl font-bold">Automatic A/L Grading System</h2>
-            <p class="text-sm" style="color: var(--text-muted)">Especially for G.C.E. A/L students—enter your percentage mark (0–100) for each subject and Zencutry automatically calculates the exact grade (A, B, C, S, F) and summary result right away.</p>
+            <p class="text-sm" style="color: var(--text-muted)">Enter your percentage mark (0–100) for each subject and Zencutry calculates your A, B, C, S, or F grade automatically.</p>
           </div>
           <div id="al-summary-pills" class="flex flex-wrap gap-2 shrink-0"></div>
         </div>
 
         <div id="al-calc-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-        <!-- Add Custom Subject -->
         <form onsubmit="addAlSubject(event)" class="flex flex-col sm:flex-row gap-3 pt-2">
           <input id="al-new-name" type="text" placeholder="Add custom subject (e.g. Economics)" required class="flex-1 rounded-xl border px-4 py-2.5 text-sm font-medium outline-none" style="background: var(--bg); border-color: var(--border); color: var(--text)" />
           <input id="al-new-mark" type="number" min="0" max="100" placeholder="Mark %" value="75" required class="sm:w-28 rounded-xl border px-4 py-2.5 text-sm font-semibold outline-none" style="background: var(--bg); border-color: var(--border); color: var(--text)" />
@@ -710,7 +557,6 @@
       </div>
 
       <div class="surface-card p-6 sm:p-8 space-y-6">
-        <!-- Progress Bar -->
         <div class="space-y-2">
           <div class="flex justify-between text-xs font-bold">
             <span>Unlocked Progress</span>
@@ -721,7 +567,6 @@
           </div>
         </div>
 
-        <!-- Tabs & Search -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div id="medal-tabs" class="flex flex-wrap gap-1.5">
             <button onclick="setMedalFilter('All')" data-tab="All" class="medal-tab btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">All</button>
@@ -748,7 +593,6 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div id="themes-grid" class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
 
-        <!-- Live Preview Card -->
         <div class="lg:col-span-5 surface-card p-6 space-y-5 lg:sticky lg:top-24">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted)">Live Theme Preview</span>
@@ -772,87 +616,7 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 8: CHROMEBOOK VERSION ==================== -->
-    <section id="page-chromebook" class="page-view max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-10">
-      <div class="max-w-2xl space-y-3">
-        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">ChromeOS &bull; No Play Store Needed</span>
-        <h1 class="font-editorial font-bold section-title">Zencutry for Chromebook</h1>
-        <p style="color: var(--text-muted)">Run Zencutry right on your Chromebook using the mobile release—no Google Play Store listing required.</p>
-      </div>
-
-      <!-- Download Card -->
-      <div class="surface-card p-7 sm:p-10 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl flex items-center justify-center soft-pill text-2xl shrink-0">💻</div>
-            <div>
-              <h2 class="font-editorial text-2xl font-bold">Zenn Mobile (Chromebook Build)</h2>
-              <p class="text-sm" style="color: var(--text-muted)">Download the Android APK directly from the official GitHub repository and install via ADB on ChromeOS.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="btn-primary px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
-            <span>Download Zenn Mobile (GitHub)</span>
-            <span>&nearr;</span>
-          </a>
-          <a href="#chromebook-guide" onclick="document.getElementById('chromebook-guide').scrollIntoView({behavior:'smooth'}); return false;" class="soft-pill px-5 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2 hover:opacity-85">
-            <span>How to download on Chromebook</span>
-            <span>&darr;</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Step-by-step Chromebook Sideload Guide -->
-      <div id="chromebook-guide" class="surface-card p-7 sm:p-10 space-y-6">
-        <div class="space-y-1.5">
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Quick Guide</span>
-          <h2 class="font-editorial text-2xl sm:text-3xl font-bold">How to Download &amp; Install on Chromebook</h2>
-          <p class="text-sm" style="color: var(--text-muted)">Follow these steps to install the Zenn Mobile APK on your Chromebook without using the Google Play Store.</p>
-        </div>
-
-        <div class="space-y-4">
-          <div class="p-4 rounded-2xl border soft-pill flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--accent); color: var(--accent-text)">1</div>
-            <div class="space-y-1">
-              <div class="font-bold text-sm">Get the APK from GitHub</div>
-              <p class="text-xs sm:text-sm opacity-85">Open the <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="underline font-semibold">Zenn-Mobile GitHub repo</a> and download the latest <strong>.apk</strong> file (or copy it from a pendrive).</p>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl border soft-pill flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--accent); color: var(--accent-text)">2</div>
-            <div class="space-y-1">
-              <div class="font-bold text-sm">Move the APK into Linux files</div>
-              <p class="text-xs sm:text-sm opacity-85">Open the <strong>Files</strong> app on your Chromebook and drag the <code>.apk</code> file into the <strong>Linux files</strong> folder so the Terminal can access it.</p>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl border soft-pill flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--accent); color: var(--accent-text)">3</div>
-            <div class="space-y-1">
-              <div class="font-bold text-sm">Enable Linux &amp; ADB Debugging</div>
-              <p class="text-xs sm:text-sm opacity-85">In Chromebook <strong>Settings &rarr; Developers</strong>, turn on the <strong>Linux development environment</strong>, then open <strong>Linux &rarr; Develop Android apps</strong> and toggle <strong>Enable ADB debugging</strong> (your Chromebook will restart).</p>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-2xl border soft-pill flex items-start gap-4">
-            <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style="background: var(--accent); color: var(--accent-text)">4</div>
-            <div class="space-y-2 w-full">
-              <div class="font-bold text-sm">Install via Terminal</div>
-              <p class="text-xs sm:text-sm opacity-85">Open the <strong>Terminal</strong> app and run these commands (replace <code>zenn.apk</code> with your exact filename):</p>
-              <pre class="p-3.5 rounded-xl text-xs overflow-x-auto font-mono" style="background: var(--bg); border: 1px solid var(--border); color: var(--text)">sudo apt update && sudo apt install -y adb
-adb connect arc
-adb install zenn.apk</pre>
-              <p class="text-xs opacity-75">Tap <strong>Allow</strong> if ChromeOS asks to authorize ADB debugging. Once it prints <strong>Success</strong>, Zencutry will appear in your Chromebook app launcher.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PAGE 9: MEET THE CREATOR ==================== -->
+    <!-- ==================== PAGE 8: MEET THE CREATOR ==================== -->
     <section id="page-creator" class="page-view max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-12">
       <div class="max-w-2xl space-y-3">
         <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Behind the Craft</span>
@@ -861,15 +625,14 @@ adb install zenn.apk</pre>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        <!-- Editorial Framed Portrait -->
         <div class="lg:col-span-5">
           <div class="surface-card p-3 sm:p-4 overflow-hidden">
             <div class="relative rounded-[22px] overflow-hidden aspect-[4/5]" style="background: var(--accent)">
               <img
-                src="WhatsApp Image 2026-11-05 at 11.17.27.jpeg"
+                src="./savin.jpeg"
                 onerror="this.src='https://placehold.co/800x1000/173A2E/FFFFFF?text=Savin+Kithnula+Panapitiya'"
                 alt="Savin Kithnula Panapitiya — Creator of Zencutry"
-                class="w-full h-full object-cover object-center transition duration-700 hover:scale-[1.03]"
+                class="w-full h-full object-cover object-top transition duration-700 hover:scale-[1.03]"
               />
               <div class="absolute bottom-3 left-3 right-3 px-4 py-2.5 rounded-2xl backdrop-blur-md text-white text-xs font-semibold flex items-center justify-between" style="background: rgba(14, 23, 19, 0.72)">
                 <span>Savin Kithnula Panapitiya</span>
@@ -879,7 +642,6 @@ adb install zenn.apk</pre>
           </div>
         </div>
 
-        <!-- Bio & Portfolio Card -->
         <div class="lg:col-span-7">
           <div class="surface-card p-7 sm:p-10 space-y-6">
             <div class="space-y-2">
@@ -919,12 +681,12 @@ adb install zenn.apk</pre>
       </div>
     </section>
 
-    <!-- ==================== PAGE 10: DOWNLOADS ==================== -->
-    <section id="page-downloads" class="page-view max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-10">
+    <!-- ==================== PAGE 9: DOWNLOADS CENTER ==================== -->
+    <section id="page-downloads" class="page-view max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 space-y-10">
       <div class="max-w-2xl space-y-3">
-        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Official GitHub Releases</span>
-        <h1 class="font-editorial font-bold section-title">Download Zencutry</h1>
-        <p style="color: var(--text-muted)">Grab the latest builds directly from GitHub for desktop and mobile.</p>
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider soft-pill">Official Distribution Center</span>
+        <h1 class="font-editorial font-bold section-title">Download Zencutry v1.3.2</h1>
+        <p style="color: var(--text-muted)">Every available build, release channel, and repository link in one place.</p>
       </div>
 
       <!-- iOS IPA Notice Banner -->
@@ -933,35 +695,106 @@ adb install zenn.apk</pre>
           Notice
         </span>
         <p class="text-sm font-medium">
-          <strong>iOS users:</strong> The signed <strong>IPA</strong> build is currently in preparation and <strong>will be available soon</strong>. Android/Mobile source and releases are available below.
+          <strong>iOS users:</strong> The signed <strong>IPA</strong> build is currently in preparation and <strong>will be available soon</strong>. Android/Mobile releases and ChromeOS compatibility builds are available below.
         </p>
       </div>
 
-      <!-- Download Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- PC Download Card -->
-        <div class="surface-card p-8 flex flex-col gap-5">
+      <!-- Primary Platform Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="surface-card p-7 flex flex-col gap-5">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center soft-pill text-2xl">💻</div>
           <div class="space-y-1.5">
             <h2 class="font-editorial text-2xl font-bold">Zencutry for PC</h2>
             <p class="text-sm" style="color: var(--text-muted)">Full desktop sanctuary experience with multi-pane study tracking, timetables, and past paper logs.</p>
           </div>
-          <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-6 py-3.5 rounded-full text-sm font-semibold">
-            Download PC (GitHub: Zenn) &nearr;
+          <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-5 py-3.5 rounded-full text-sm font-semibold">
+            Download PC (Zenn) &nearr;
           </a>
         </div>
 
-        <!-- Mobile Download Card -->
-        <div class="surface-card p-8 flex flex-col gap-5">
+        <div class="surface-card p-7 flex flex-col gap-5">
           <div class="w-12 h-12 rounded-2xl flex items-center justify-center soft-pill text-2xl">📱</div>
           <div class="space-y-1.5">
             <h2 class="font-editorial text-2xl font-bold">Zencutry Mobile</h2>
-            <p class="text-sm" style="color: var(--text-muted)">Carry your timetable, Pomodoro timer, VARAFLOWER AI, and A/L grades right in your pocket.</p>
+            <p class="text-sm" style="color: var(--text-muted)">Android APK release v1.3.2 (Patch 2) with IndexedDB PDF vault, full-screen reader, and 120 medals.</p>
           </div>
-          <a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-6 py-3.5 rounded-full text-sm font-semibold">
-            Download Mobile (GitHub: Zenn-Mobile) &nearr;
+          <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-5 py-3.5 rounded-full text-sm font-semibold">
+            Download Mobile APK &nearr;
           </a>
         </div>
+
+        <div class="surface-card p-7 flex flex-col gap-5">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center soft-pill text-2xl">🖥️</div>
+          <div class="space-y-1.5">
+            <h2 class="font-editorial text-2xl font-bold">Zencutry Chromebook</h2>
+            <p class="text-sm" style="color: var(--text-muted)">ChromeOS build via the latest Zenn-Mobile Android release (installs on Chromebooks with Google Play / APK support).</p>
+          </div>
+          <a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-primary mt-auto w-full text-center px-5 py-3.5 rounded-full text-sm font-semibold">
+            Download Chromebook &nearr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Complete Links Directory -->
+      <div class="surface-card p-6 sm:p-8 space-y-4">
+        <h2 class="font-editorial text-2xl font-bold">All Available Download &amp; Project Links</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="border-b text-xs uppercase tracking-wider" style="border-color: var(--border); color: var(--text-muted)">
+                <th class="py-3 pr-4">Target</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 pl-4">Link</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y" style="border-color: var(--border)">
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold">PC Repository (Zenn)</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold soft-pill">Available</span></td>
+                <td class="py-3.5 pl-4"><a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--accent)">github.com/Code1sGhost/Zenn</a></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold">Mobile Latest Release (APK)</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold soft-pill">v1.3.2 Patch 2</span></td>
+                <td class="py-3.5 pl-4"><a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--accent)">github.com/Code1sGhost/Zenn-Mobile/releases/latest</a></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold">Chromebook Build (ChromeOS APK)</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold soft-pill">Latest Release</span></td>
+                <td class="py-3.5 pl-4"><a href="https://github.com/Code1sGhost/Zenn-Mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--accent)">github.com/Code1sGhost/Zenn-Mobile/releases/latest</a></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold">Mobile Repository (Zenn-Mobile)</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold soft-pill">Source</span></td>
+                <td class="py-3.5 pl-4"><a href="https://github.com/Code1sGhost/Zenn-Mobile" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--accent)">github.com/Code1sGhost/Zenn-Mobile</a></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold">Web Showcase (GitHub Pages)</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold soft-pill">Live</span></td>
+                <td class="py-3.5 pl-4"><a href="https://code1sghost.github.io/Zen-Website/" target="_blank" rel="noopener noreferrer" class="underline font-medium" style="color: var(--accent)">code1sghost.github.io/Zen-Website</a></td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-4 font-semibold">iOS IPA</td>
+                <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900">Coming Soon</span></td>
+                <td class="py-3.5 pl-4" style="color: var(--text-muted)">In preparation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- v1.3.2 Update Channel Log -->
+      <div class="surface-card p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-editorial text-2xl font-bold">v1.3.2 Update Channel Log</h2>
+          <span class="px-3 py-1 rounded-full text-xs font-bold soft-pill">Loaded bundle: v1.3.2 patch 2 (tonal)</span>
+        </div>
+        <ul class="list-disc pl-5 space-y-2 text-sm" style="color: var(--text-muted)">
+          <li><strong style="color: var(--text)">v1.3.2 (Patch 2):</strong> Pre-applied saved theme, surface style, and timer pill variables synchronously before first paint; GPU-composited pinch-zoom scaling/panning; IndexedDB PDF blob storage (<code>zenn_pdf_vault_v1</code>).</li>
+          <li><strong style="color: var(--text)">v1.3.2 (Patch 1):</strong> Full-screen PDF reader overlay with vertical scrolling and pinch-to-zoom, click-to-place markers, sticky notes, and per-file Saved drawer.</li>
+          <li><strong style="color: var(--text)">v1.3.1:</strong> In-app scrollable PDF rendering with <code>pdf.js</code> and persisted data URLs up to 8 MB.</li>
+          <li><strong style="color: var(--text)">v1.3.0:</strong> Weekly Timetable, VARAFLOWER notification center, 120 medals, timetable AI block creation, Media/PDF viewer fixes, and resetable study time.</li>
+        </ul>
       </div>
     </section>
 
@@ -977,7 +810,6 @@ adb install zenn.apk</pre>
       </div>
       <div class="flex flex-wrap justify-center gap-4 font-medium">
         <button onclick="navigate('themes')" class="hover:underline">Themes</button>
-        <button onclick="navigate('chromebook')" class="hover:underline">Chromebook</button>
         <button onclick="navigate('creator')" class="hover:underline">Meet the Creator</button>
         <button onclick="navigate('downloads')" class="hover:underline">Downloads</button>
         <a href="https://github.com/Code1sGhost/Zenn" target="_blank" rel="noopener noreferrer" class="hover:underline">PC GitHub</a>
@@ -986,14 +818,9 @@ adb install zenn.apk</pre>
     </div>
   </footer>
 
-  <!-- Toast Element -->
   <div id="toast"></div>
 
-  <!-- ============================================
-       JAVASCRIPT: ROUTING, THEMES, INTERACTIVE APPS
-  ============================================ -->
   <script>
-    // ================= TOAST HELPER =================
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1003,7 +830,6 @@ adb install zenn.apk</pre>
       toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
     }
 
-    // ================= 12 OFFICIAL THEMES =================
     const THEMES = {
       'forest-light': { name: 'Forest Light', dot: '#173A2E', bg: '#F3F7F4', surface: '#FFFFFF', soft: '#E8F0EB', accent: '#173A2E', accentText: '#FFFFFF', text: '#10201A', muted: '#4D6259', border: '#D5E2DA' },
       'matcha':       { name: 'Matcha',       dot: '#3F6212', bg: '#F4F7EC', surface: '#FFFFFF', soft: '#E9F0DA', accent: '#3F6212', accentText: '#FFFFFF', text: '#1A2408', muted: '#526337', border: '#D5E0BE' },
@@ -1073,8 +899,7 @@ adb install zenn.apk</pre>
       }
     }
 
-    // ================= SPA ROUTING & DRAWER =================
-    const pages = ['home', 'timetable', 'timer', 'papers', 'ai', 'medals', 'themes', 'chromebook', 'creator', 'downloads'];
+    const pages = ['home', 'timetable', 'timer', 'papers', 'ai', 'medals', 'themes', 'creator', 'downloads'];
     function navigate(p) {
       if (!pages.includes(p)) p = 'home';
       pages.forEach(id => {
@@ -1095,7 +920,6 @@ adb install zenn.apk</pre>
       else d.classList.toggle('open');
     }
 
-    // ================= SCROLL REVEAL =================
     function observeReveals() {
       const els = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) {
@@ -1113,7 +937,6 @@ adb install zenn.apk</pre>
       els.forEach(el => io.observe(el));
     }
 
-    // ================= TIMETABLE DEMO =================
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const dayNames = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
     let activeDay = 'Tue';
@@ -1175,23 +998,10 @@ adb install zenn.apk</pre>
       showToast(`Added ${s} to ${dayNames[activeDay]}`);
     }
 
-    function toggleTT(idx) {
-      ttData[activeDay][idx].done = !ttData[activeDay][idx].done;
-      renderTT();
-    }
+    function toggleTT(idx) { ttData[activeDay][idx].done = !ttData[activeDay][idx].done; renderTT(); }
+    function deleteTT(idx) { ttData[activeDay].splice(idx, 1); renderTT(); showToast('Slot removed'); }
 
-    function deleteTT(idx) {
-      ttData[activeDay].splice(idx, 1);
-      renderTT();
-      showToast('Slot removed');
-    }
-
-    // ================= FOCUS TIMER =================
-    let timerMinutes = 25;
-    let timerSeconds = 25 * 60;
-    let timerRunning = false;
-    let timerInterval = null;
-
+    let timerMinutes = 25, timerSeconds = 25 * 60, timerRunning = false, timerInterval = null;
     function paintTimer() {
       const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
       const s = String(timerSeconds % 60).padStart(2, '0');
@@ -1227,10 +1037,8 @@ adb install zenn.apk</pre>
         btn.textContent = 'Pause';
         status.textContent = `Focusing on ${subj}...`;
         timerInterval = setInterval(() => {
-          if (timerSeconds > 0) {
-            timerSeconds--;
-            paintTimer();
-          } else {
+          if (timerSeconds > 0) { timerSeconds--; paintTimer(); }
+          else {
             timerRunning = false;
             clearInterval(timerInterval);
             btn.textContent = 'Start & Lock';
@@ -1241,11 +1049,8 @@ adb install zenn.apk</pre>
       }
     }
 
-    function resetTimer() {
-      setTimerPreset(timerMinutes);
-    }
+    function resetTimer() { setTimerPreset(timerMinutes); }
 
-    // ================= MARKS TRAJECTORY SVG CHART =================
     const marksData = [
       { label: '2022 Paper I', pct: 64, grade: 'B' },
       { label: '2022 Model', pct: 69, grade: 'B' },
@@ -1259,11 +1064,11 @@ adb install zenn.apk</pre>
       if (!svg) return;
       const w = 680, h = 220, padX = 56, padY = 38;
       const stepX = (w - padX * 2) / (marksData.length - 1);
-      const pts = marksData.map((d, i) => {
-        const x = padX + i * stepX;
-        const y = h - padY - ((d.pct - 50) / 50) * (h - padY * 2);
-        return { ...d, x, y };
-      });
+      const pts = marksData.map((d, i) => ({
+        ...d,
+        x: padX + i * stepX,
+        y: h - padY - ((d.pct - 50) / 50) * (h - padY * 2)
+      }));
       const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
       svg.innerHTML = `
         <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4" />
@@ -1287,7 +1092,6 @@ adb install zenn.apk</pre>
       tip.classList.remove('hidden');
     }
 
-    // ================= A/L AUTOMATIC GRADING CALCULATOR =================
     const alSubjectsDefault = [
       { id: 'acc', name: 'Accounting', mark: 78 },
       { id: 'bs', name: 'Business Studies', mark: 71 },
@@ -1320,10 +1124,7 @@ adb install zenn.apk</pre>
         const res = getAlGrade(s.mark);
         counts[res.g]++;
         const badge = document.getElementById(`al-grade-${s.id}`);
-        if (badge) {
-          badge.textContent = res.g;
-          badge.className = `px-3 py-1 rounded-full border text-xs font-bold ${res.cls}`;
-        }
+        if (badge) { badge.textContent = res.g; badge.className = `px-3 py-1 rounded-full border text-xs font-bold ${res.cls}`; }
       });
       const summary = document.getElementById('al-summary-pills');
       if (summary) {
@@ -1369,13 +1170,8 @@ adb install zenn.apk</pre>
       showToast(`Added ${name} (${mark}%)`);
     }
 
-    function resetAlCalc() {
-      alSubjects = alSubjectsDefault.map(s => ({ ...s }));
-      renderAlCalc();
-      showToast('A/L marks reset to defaults');
-    }
+    function resetAlCalc() { alSubjects = alSubjectsDefault.map(s => ({ ...s })); renderAlCalc(); showToast('A/L marks reset to defaults'); }
 
-    // ================= VARAFLOWER AI =================
     function appendAILog(user, reply) {
       const log = document.getElementById('ai-log');
       if (!log) return;
@@ -1390,37 +1186,18 @@ adb install zenn.apk</pre>
       const low = cmd.toLowerCase().trim();
       if (low.startsWith('theme ')) {
         const name = low.replace('theme ', '').trim().replace(/\s+/g, '-');
-        if (THEMES[name]) {
-          applyTheme(name);
-          appendAILog(cmd, `Done! Switched the entire sanctuary to <strong>${THEMES[name].name}</strong>.`);
-          return;
-        }
+        if (THEMES[name]) { applyTheme(name); appendAILog(cmd, `Done! Switched the entire sanctuary to <strong>${THEMES[name].name}</strong>.`); return; }
         appendAILog(cmd, `I couldn't find theme "${name}". Try ocean, noir, dusk, matcha, ember, plum, or forest light.`);
         return;
       }
-      if (low.includes('timetable') || low.includes('plan')) {
-        appendAILog(cmd, 'Recommended split: Mon Combined Maths (90m), Tue Physics (75m), Wed ICT (90m), Thu Accounting (90m).');
-      } else if (low.includes('weak')) {
-        appendAILog(cmd, 'Lowest logged paper: <strong>2022 Paper I (64%, Grade B)</strong>. Schedule a 50m revision block!');
-      } else if (low.includes('mon slot')) {
-        ttData.Mon.push({ subject: 'Physics Revision', time: '18:00–19:30', note: 'Added by VARAFLOWER', done: false });
-        renderTT();
-        appendAILog(cmd, 'Added <strong>Physics Revision (18:00–19:30)</strong> to your Monday Timetable.');
-      } else {
-        appendAILog(cmd, `Command received: "${cmd}". Try typing <em>theme ocean</em>, <em>weak papers</em>, or <em>+ Mon Slot</em>.`);
-      }
+      if (low.includes('timetable') || low.includes('plan')) appendAILog(cmd, 'Recommended split: Mon Combined Maths (90m), Tue Physics (75m), Wed ICT (90m), Thu Accounting (90m).');
+      else if (low.includes('weak')) appendAILog(cmd, 'Lowest logged paper: <strong>2022 Paper I (64%, Grade B)</strong>. Schedule a 50m revision block!');
+      else if (low.includes('mon slot')) { ttData.Mon.push({ subject: 'Physics Revision', time: '18:00–19:30', note: 'Added by VARAFLOWER', done: false }); renderTT(); appendAILog(cmd, 'Added <strong>Physics Revision (18:00–19:30)</strong> to your Monday Timetable.'); }
+      else appendAILog(cmd, `Command received: "${cmd}". Try typing <em>theme ocean</em>, <em>weak papers</em>, or <em>+ Mon Slot</em>.`);
     }
 
-    function handleAIForm(e) {
-      e.preventDefault();
-      const input = document.getElementById('ai-input');
-      const val = input.value.trim();
-      if (!val) return;
-      runAICommand(val);
-      input.value = '';
-    }
+    function handleAIForm(e) { e.preventDefault(); const input = document.getElementById('ai-input'); const val = input.value.trim(); if (!val) return; runAICommand(val); input.value = ''; }
 
-    // ================= 120 MEDALS =================
     const medalsSample = [
       { code: 'T01', title: 'Timetable Master 1', desc: 'Complete 1 timetable block.', cat: 'Timetable', earned: true },
       { code: 'T02', title: 'Timetable Master 2', desc: 'Complete 2 timetable blocks.', cat: 'Timetable', earned: true },
@@ -1456,22 +1233,14 @@ adb install zenn.apk</pre>
       list.innerHTML = items.map(m => `
         <div class="p-4 rounded-2xl border soft-pill flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xs shrink-0" style="background: ${m.earned ? 'var(--accent)' : 'var(--surface)'}; color: ${m.earned ? 'var(--accent-text)' : 'var(--text-muted)'}; border: 1px solid var(--border)">
-              ${m.code}
-            </div>
-            <div>
-              <div class="font-bold text-sm">${m.title}</div>
-              <div class="text-xs opacity-75">${m.desc}</div>
-            </div>
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xs shrink-0" style="background: ${m.earned ? 'var(--accent)' : 'var(--surface)'}; color: ${m.earned ? 'var(--accent-text)' : 'var(--text-muted)'}; border: 1px solid var(--border)">${m.code}</div>
+            <div><div class="font-bold text-sm">${m.title}</div><div class="text-xs opacity-75">${m.desc}</div></div>
           </div>
-          <span class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0 ${m.earned ? 'bg-emerald-100 text-emerald-800' : 'bg-black/5 opacity-70'}">
-            ${m.earned ? 'Unlocked' : 'Locked'}
-          </span>
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold shrink-0 ${m.earned ? 'bg-emerald-100 text-emerald-800' : 'bg-black/5 opacity-70'}">${m.earned ? 'Unlocked' : 'Locked'}</span>
         </div>
       `).join('');
     }
 
-    // ================= INIT =================
     window.addEventListener('DOMContentLoaded', () => {
       applyTheme('forest-light', false);
       renderTT();
